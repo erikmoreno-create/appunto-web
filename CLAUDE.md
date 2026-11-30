@@ -37,8 +37,9 @@ odoo/index.html         Landing de Odoo (+ carpetas con videos/imágenes por mó
 qlik/index.html         Landing de Qlik
 ia/index.html           Implementaciones de IA (línea principal desde nov 2026)
 jornada/index.html      Landing de campaña: registro electrónico de jornada (reforma LFT). Ver abajo
+webinar/index.html      Landing del webinar Reforma Laboral 2027 (10 dic 2026). Ver abajo
 avisodeprivacidad/      Aviso de Privacidad Integral (LFPDPPP)
-api/contact.js          Crea lead en Odoo CRM. Lo usa el formulario de jornada/
+api/contact.js          Crea lead en Odoo CRM. Lo usan los formularios de jornada/ y webinar/
 api/chat.js             Proxy a OpenAI gpt-4o-mini para el chatbot
 chatbot.js              Widget del chatbot (frontend)
 logos/ images/ img_industrias/   Assets
@@ -116,6 +117,18 @@ Landing del registro electrónico de jornada (reforma a la LFT, obligatorio el 1
 - El formulario manda un lead a `/api/contact` con `reto` = qué pidió + tamaño de empresa y, al terminar, muestra el botón de descarga del PDF que corresponde al tamaño elegido. Los PDF son públicos por URL: el formulario es para captar el lead, no una barrera real.
 - Las FAQ siguen la regla del punto 9: `<details>` visible y `FAQPage` deben decir lo mismo (`verificar-contenido.test.js` ya incluye esta página).
 - Menciona IA como parte de la implementación (recordatorios por WhatsApp y alertas). Desde el Team Back del 19 nov 2026 el hero abre con la obligación legal ("La reforma a la Ley Federal del Trabajo obliga..."), luego las multas y luego la introducción de Odoo con IA; el mensaje prellenado de WhatsApp dice "registro electrónico de asistencia".
+
+### `webinar/` — landing del webinar Reforma Laboral 2027
+
+Webinar con Lexat y RPG Global, jueves 10 de diciembre de 2026, 1:00 a 2:00 PM hora CDMX, por Google Meet (Erik corrigió la fecha del plan original, que decía miércoles 9). Fuente del copy: el flyer y el "plan de trabajo integral" v3 de nov 2026. Independiente como `jornada/`: CSS propio, sin chatbot, rutas absolutas `/webinar/...`.
+
+- El formulario manda a `/api/contact` nombre, correo, WhatsApp (`+52` + 10 dígitos), empresa y, en `reto`, la etiqueta `[ReformaLaboral2027] [Lead-Webinar]`, puesto, rango de personas (1-10, 11-50, 51-200, 201+) y el consentimiento. El endpoint no pone etiquetas ni etapa en Odoo: si se quiere la etapa "Webinar: Registrado", se hace con una automatización en Odoo que filtre por esa etiqueta del texto.
+- La cuota del formulario es de 3 envíos por hora por IP (compartida con jornada/): varias personas de una misma oficina pueden toparla.
+- Página de gracias: botón de Google Calendar armado en el `<script>` y `webinar/reforma-laboral-2027.ics` (alerta 15 min antes). **El enlace de Meet aún no existe**: cuando exista, ponlo en `MEET_URL` del `<script>` y en el `.ics`. Mientras tanto ambos dicen que el enlace llega por correo y WhatsApp, y esos envíos dependen de las automatizaciones de Odoo, no de esta página.
+- Estados por hora (zona -06:00): antes, cuenta regresiva; de 1 a 2 PM, "En vivo ahora"; después, el formulario se vuelve "Pide la grabación".
+- Las fotos de los ponentes y los logos de Lexat y RPG se recortaron del flyer (baja resolución). Si llegan los originales, reemplaza los archivos en `webinar/img/` con el mismo nombre. `og-webinar.png` se hizo con Pillow.
+- Mide `generate_lead` en GA4 y `CompleteRegistration` + `Lead` en el Meta Pixel.
+- Fecha duplicada en: texto visible, JSON-LD `Event`, `INICIO`/`FIN` del script, enlace de Google Calendar, `.ics`, `og-webinar.png` y `llms.txt`. Si cambia, cámbialas todas. Después del evento, retira la página del sitemap o déjala como página de grabación.
 
 ## Backend y secretos
 

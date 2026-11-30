@@ -1,8 +1,9 @@
 // Endpoint del formulario de contacto: crea un lead en el CRM de Odoo.
 //
-// Consumidor (nov 2026): el formulario de la infografia en jornada/index.html.
-// Manda nombre, telefono, correo y, en "reto", que pidio y el tamano de la
-// empresa. Escribe en el CRM de produccion: si cambias los campos de CAMPOS,
+// Consumidores (nov 2026): el formulario de la infografia en jornada/index.html
+// (nombre, telefono, correo y, en "reto", que pidio y el tamano de la empresa)
+// y el registro al webinar en webinar/index.html (ademas empresa, y en "reto"
+// puesto, rango de personas, consentimiento y la etiqueta [ReformaLaboral2027]). Escribe en el CRM de produccion: si cambias los campos de CAMPOS,
 // revisa tambien ese formulario.
 
 const { clientIp, verificarCuota, rechazarPorCuota, aplicarCors } = require('./_ratelimit.js');
