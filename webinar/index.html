@@ -401,6 +401,45 @@
             .hero-foto { left: -60%; width: 180%; min-height: 0; -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 75%); mask-image: linear-gradient(180deg, #000 30%, transparent 75%); opacity: .7; }
         }
         @media (max-width: 640px) { .speaker .foto { height: 136px; } .speaker-top img { width: 112px; height: 112px; } }
+        /* v5: el Angel va completo a la derecha, detras del formulario, y el
+           formulario es un panel de vidrio oscuro. */
+        .hero-foto { left: 0; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 100% 12%; filter: brightness(.85) contrast(1.06); -webkit-mask-image: none; mask-image: none; }
+        .hero::after { background: linear-gradient(90deg, rgba(7,22,30,.92) 0%, rgba(7,22,30,.7) 38%, rgba(7,22,30,0) 62%), linear-gradient(180deg, transparent 60%, rgba(7,22,30,.75)); }
+        .reg { position: relative; color: #fff; border-radius: 22px; background: linear-gradient(155deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 40%, rgba(158,211,230,.06) 100%), rgba(7,22,30,.22);
+            -webkit-backdrop-filter: blur(7px) saturate(140%); backdrop-filter: blur(7px) saturate(140%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.14), 0 40px 90px -30px rgba(0,0,0,.85); }
+        .reg::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 60% at 0% 0%, rgba(158,211,230,.18), transparent 55%); }
+        .reg > * { position: relative; }
+        .reg-free { color: var(--sky); }
+        .reg-sub, .reg .done p { color: rgba(255,255,255,.75); }
+        .reg .count div { background: rgba(7,22,30,.35); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+        .reg .count b { color: #fff; }
+        .reg .count span { color: rgba(255,255,255,.6); }
+        .reg .estado { background: rgba(255,255,255,.1); color: #fff; }
+        .reg label, .reg legend { color: rgba(255,255,255,.9); }
+        .reg label small { color: rgba(255,255,255,.55); }
+        .reg input { color: #fff; background: rgba(7,22,30,.35); border: 1px solid rgba(255,255,255,.22); }
+        .reg input:focus { background: rgba(255,255,255,.12); border-color: var(--sky); box-shadow: 0 0 0 4px rgba(158,211,230,.18); }
+        .reg input[aria-invalid="true"] { border-color: #FF8A7A; }
+        .reg input:-webkit-autofill { -webkit-text-fill-color: #fff; -webkit-box-shadow: 0 0 0 40px #17323F inset; caret-color: #fff; }
+        .reg .tel span { background: rgba(255,255,255,.12); color: rgba(255,255,255,.85); }
+        .reg .size span { background: rgba(7,22,30,.35); border: 1px solid rgba(255,255,255,.22); color: #fff; }
+        .reg .size:hover span { background: rgba(255,255,255,.13); }
+        .reg .size input:checked + span { background: #fff; border-color: #fff; color: var(--ink); }
+        .reg .sizes.invalid .size span { border-color: #FF8A7A; }
+        .reg .consent { color: rgba(255,255,255,.7); }
+        .reg .consent input { accent-color: var(--sky); }
+        .reg .consent button { color: var(--sky); }
+        .reg .consent.invalid, .reg .form-error { color: #FF9E90; }
+        .reg .done-mark { color: #7FE0B0; }
+        .reg .btn-outline { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); }
+        .reg .btn-outline:hover { background: #fff; color: var(--ink); }
+        .reg .btn-blue { background: #fff; color: var(--ink); }
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .reg { background: rgba(12,34,45,.94); } }
+        @media (max-width: 1080px) {
+            .hero-foto { left: -45%; width: 160%; height: auto; object-position: 0 0; opacity: .75; -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 80%); mask-image: linear-gradient(180deg, #000 35%, transparent 80%); }
+            .hero::after { background: linear-gradient(90deg, rgba(7,22,30,.85), rgba(7,22,30,.35)); }
+        }
     </style>
 </head>
 <body>
