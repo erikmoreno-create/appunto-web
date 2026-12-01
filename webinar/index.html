@@ -36,7 +36,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 
     <script type="application/ld+json">
     {
@@ -173,11 +173,13 @@
         .top { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(7,22,30,.08); }
         .top-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px; }
         .brands { display: flex; align-items: center; gap: 18px; }
-        .brands img { height: 28px; width: auto; }
-        .brands .ap { height: 34px; }
+        /* alturas por area visual: los tres logos pesan parecido aunque sus proporciones sean distintas */
+        .brands img { height: 30px; width: auto; }
+        .brands .rpg { height: 38px; }
+        .brands .ap { height: 25px; }
         .brands i { width: 1px; height: 26px; background: var(--rule); }
         .top .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
-        @media (max-width: 560px) { .brands { gap: 10px; } .brands img { height: 21px; } .brands .ap { height: 25px; } .brands i { height: 20px; } .top .btn { padding: 0 14px; font-size: 14px; } }
+        @media (max-width: 560px) { .brands { gap: 10px; } .brands img { height: 23px; } .brands .rpg { height: 29px; } .brands .ap { height: 19px; } .brands i { height: 20px; } .top .btn { padding: 0 14px; font-size: 14px; } }
         @media (max-width: 370px) { .brands img:not(.ap), .brands i { display: none; } }
 
         /* Hero con registro en la primera pantalla */
@@ -450,9 +452,11 @@
         .stat:nth-child(2) .stat-ico { background: var(--calypso-2); }
         .stat-riesgo .stat-ico { background: var(--pink); box-shadow: 0 10px 22px -12px rgba(153,17,153,.9); }
         .stat p { max-width: 30ch; margin-inline: auto; }
-        .note { margin: 72px auto 0; max-width: 920px; padding: clamp(26px, 4vw, 40px) clamp(22px, 5vw, 56px); border-radius: 32px; background: var(--paper-2); }
-        .nota-mano { font-family: "Caveat", "Segoe Print", cursive; font-weight: 600; font-size: clamp(26px, 3vw, 34px); line-height: 1.4; color: var(--ink); text-align: center; }
-        .subrayado { padding-bottom: .1em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 12C60 6 150 3.5 296 6c3 .1 3.4 3.2.5 3.6C200 11 110 13 9 17.5c-5 .3-8-4.8-5-5.5z' fill='%2300A09D'/%3E%3C/svg%3E") no-repeat 0 100% / 100% .42em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+        .note { margin: 72px auto 0; max-width: 920px; padding: clamp(22px, 3vw, 30px) clamp(22px, 4vw, 44px); border-radius: 24px; background: var(--paper-2); }
+        .nota-mano { font-size: 18px; line-height: 1.6; color: var(--text); text-align: center; }
+        .nota-mano .subrayado { font-weight: 700; color: var(--ink); }
+        @media (max-width: 899px) { .br-esc { display: none; } }
+        .subrayado { padding-bottom: .1em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 12C60 6 150 3.5 296 6c3 .1 3.4 3.2.5 3.6C200 11 110 13 9 17.5c-5 .3-8-4.8-5-5.5z' fill='%2300A09D'/%3E%3C/svg%3E") no-repeat 0 100% / 100% .5em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
         @media (max-width: 900px) { .stats { row-gap: 48px; } }
     </style>
 </head>
@@ -473,7 +477,7 @@
             <div class="brands" role="img" aria-label="Lexat, RPG Global y Appunto">
                 <img src="/webinar/img/lexat.png" alt="" width="243" height="87">
                 <i aria-hidden="true"></i>
-                <img src="/webinar/img/rpg-global.png" alt="" width="180" height="108">
+                <img class="rpg" src="/webinar/img/rpg-global.png" alt="" width="180" height="108">
                 <i aria-hidden="true"></i>
                 <img class="ap" src="/logos/ColorLogoNoBackgroundHorizontalNoSlogan800px.png" alt="" width="800" height="200">
             </div>
@@ -591,7 +595,7 @@
                     </article>
                 </div>
                 <div class="note reveal">
-                    <p class="nota-mano">Con base en la reforma a la Ley Federal del Trabajo publicada en el DOF el 1 de mayo de 2026. <span class="subrayado">Los lineamientos de la STPS sobre el registro electrónico están pendientes de publicación.</span></p>
+                    <p class="nota-mano">Con base en la reforma a la Ley Federal del Trabajo publicada en el DOF el 1 de mayo de 2026.<br class="br-esc"> <span class="subrayado">Los lineamientos de la STPS sobre el registro electrónico están pendientes de publicación.</span></p>
                 </div>
             </div>
         </section>
