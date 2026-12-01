@@ -18,7 +18,19 @@
 
 export const config = { matcher: '/:path*' };
 
+// Subdominios que muestran una landing en su raiz. La pagina vive en su
+// carpeta (rutas absolutas /webinar/...), asi que solo hay que reescribir "/".
+// Es reescritura interna: la barra de direcciones sigue diciendo
+// webinar.appunto.mx. Un rewrite en vercel.json no sirve aqui porque "/" tiene
+// index.html y el sistema de archivos gana (ver arriba).
+const SUBDOMINIOS = { 'webinar.appunto.mx': '/webinar/' };
+
 export default async function middleware(request) {
+  const destino = SUBDOMINIOS[request.headers.get('host')];
+  if (destino && new URL(request.url).pathname === '/') {
+    return new Response(null, { headers: { 'x-middleware-rewrite': new URL(destino, request.url).toString() } });
+  }
+
   // Camino rapido: la inmensa mayoria de peticiones sale por aqui sin tocar nada.
   const accept = request.headers.get('accept') || '';
   if (!accept.includes('text/markdown')) return;
