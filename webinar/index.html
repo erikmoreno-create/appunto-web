@@ -378,6 +378,29 @@
         .panel-cta p { max-width: 46ch; font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; }
         @media (max-width: 640px) { .hero h1 { font-size: clamp(60px, 20vw, 96px); } .panel-cta .btn { width: 100%; } }
         @media (max-width: 560px) { .top .btn { display: none; } .top-in { justify-content: center; } }
+        /* v4: foto del Ángel de la Independencia (Paseo de la Reforma), generada
+           con IA en Higgsfield el 1 dic 2026; no es una fotografía real. */
+        .hero-foto { position: absolute; z-index: -3; top: 0; left: -22%; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: 76% 0; max-width: none; pointer-events: none; filter: brightness(.62) contrast(1.08);
+            -webkit-mask-image: linear-gradient(90deg, transparent 28%, #000 56%, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, transparent 28%, #000 56%, #000 88%, transparent 100%); }
+        .hero::before { z-index: -2; }
+        .hero::after { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, transparent 55%, rgba(7,22,30,.7)); pointer-events: none; }
+        .blob-1 { opacity: .55; }
+        .blob-2 { left: -140px; bottom: -260px; background: var(--pink); opacity: .32; }
+        .speaker { padding: 14px 14px 26px; background: linear-gradient(180deg, #2F8FB8 0%, var(--calypso) 45%, var(--calypso-2) 100%); box-shadow: 0 24px 50px -24px rgba(0,0,0,.8); }
+        .speaker-top { flex-direction: column; gap: 0; text-align: center; }
+        .speaker-top img { width: 132px; height: 132px; margin: 0; box-shadow: none; }
+        .speaker-top::before { content: none; }
+        .speaker .foto { align-self: stretch; display: flex; justify-content: center; align-items: flex-end; height: 156px; border-radius: 9px; background: #fff; }
+        .speaker .foto img { margin-bottom: 8px; }
+        .speaker-top h3 { margin-top: 18px; font-size: 28px; }
+        .speaker .role { margin-top: 8px; font-size: 15.5px; }
+        .speaker .tag { align-self: center; margin-top: 16px; }
+        .speaker h4, .speaker ul { padding-inline: 12px; }
+        .speaker h4 { margin-top: 20px; text-align: center; }
+        @media (max-width: 1080px) {
+            .hero-foto { left: -60%; width: 180%; min-height: 0; -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 75%); mask-image: linear-gradient(180deg, #000 30%, transparent 75%); opacity: .7; }
+        }
+        @media (max-width: 640px) { .speaker .foto { height: 136px; } .speaker-top img { width: 112px; height: 112px; } }
     </style>
 </head>
 <body>
@@ -408,6 +431,7 @@
     <main>
         <!-- Hero con el registro en la primera pantalla -->
         <section class="hero" id="inicio">
+            <img class="hero-foto" src="/webinar/img/hero-angel.webp" srcset="/webinar/img/hero-angel-chico.webp 1200w, /webinar/img/hero-angel.webp 2400w" sizes="(max-width: 1080px) 180vw, 100vw" alt="" width="2400" height="1340" fetchpriority="high">
             <div class="blob blob-1" aria-hidden="true"></div>
             <div class="blob blob-2" aria-hidden="true"></div>
             <div class="wrap hero-in">
@@ -516,7 +540,7 @@
                 <div class="speakers">
                     <article class="speaker reveal">
                         <div class="speaker-top">
-                            <img src="/webinar/img/karina-herrera.webp" alt="Karina Herrera" width="240" height="240">
+                            <div class="foto"><img src="/webinar/img/karina-herrera.webp" alt="Karina Herrera" width="240" height="240"></div>
                             <div><h3>Karina Herrera</h3><p class="role">Socia de Legal Laboral y Seguridad Social, Lexat</p></div>
                         </div>
                         <span class="tag">Legal</span>
@@ -529,7 +553,7 @@
                     </article>
                     <article class="speaker reveal">
                         <div class="speaker-top">
-                            <img src="/webinar/img/grisel-garcia.webp" alt="Grisel García" width="240" height="240">
+                            <div class="foto"><img src="/webinar/img/grisel-garcia.webp" alt="Grisel García" width="240" height="240"></div>
                             <div><h3>Grisel García</h3><p class="role">Socia de Talento Humano, RPG Global</p></div>
                         </div>
                         <span class="tag">RRHH</span>
@@ -542,7 +566,7 @@
                     </article>
                     <article class="speaker reveal">
                         <div class="speaker-top">
-                            <img src="/webinar/img/eduardo-ulloa.webp" alt="Eduardo Ulloa" width="240" height="240">
+                            <div class="foto"><img src="/webinar/img/eduardo-ulloa.webp" alt="Eduardo Ulloa" width="240" height="240"></div>
                             <div><h3>Eduardo Ulloa</h3><p class="role">Director de Tecnologías de Información, Appunto</p></div>
                         </div>
                         <span class="tag">Sistemas / Tecnología</span>
