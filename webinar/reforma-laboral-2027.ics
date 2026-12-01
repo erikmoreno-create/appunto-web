@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Appunto//Webinar Reforma Laboral 2027//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:webinar-reforma-laboral-2027@appunto.mx
+DTSTAMP:20261201T120000Z
+DTSTART:20261210T190000Z
+DTEND:20261210T200000Z
+SUMMARY:Webinar: Reforma laboral - De la obligación a la oportunidad
+DESCRIPTION:Webinar en vivo y gratuito con Lexat\, RPG Global y Appunto.\nJ
+ ueves 10 de diciembre\, de 1:00 a 2:00 PM (hora CDMX).\nEl enlace de acces
+ o te llega por correo y WhatsApp antes del evento.\nMás información: htt
+ ps://appunto.mx/webinar/
+LOCATION:En línea
+URL:https://appunto.mx/webinar/
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:El webinar de la reforma laboral empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

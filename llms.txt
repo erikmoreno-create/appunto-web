@@ -21,6 +21,7 @@ Nota para agentes: la descripción estructurada de la organización, en JSON-LD,
 - [Nosotros](https://appunto.mx/nosotros.html): quiénes son, misión, visión y valores.
 - [Contacto](https://appunto.mx/contacto.html): vías directas de contacto por correo, WhatsApp o agendando el diagnóstico.
 - [Registro electrónico de jornada](https://appunto.mx/jornada/): implementación en Odoo del registro electrónico de entrada y salida que exige la reforma a la Ley Federal del Trabajo a partir del 1 de enero de 2027, con preguntas frecuentes sobre los lineamientos de la STPS, el reloj checador, la nómina y los tiempos de implementación.
+- [Webinar Reforma laboral: de la obligación a la oportunidad](https://appunto.mx/webinar/): webinar gratuito en línea el jueves 10 de diciembre de 2026, de 1:00 a 2:00 PM hora CDMX, organizado por Lexat, RPG Global y Appunto, sobre la reducción gradual de la jornada a 40 horas y el registro electrónico de asistencia obligatorio desde el 1 de enero de 2027, con panel legal (Karina Herrera, Lexat), de RRHH (Grisel García, RPG Global) y de sistemas (Eduardo Ulloa, Appunto), moderado por Cinthya Flores, y registro.
 
 ## Contacto
 

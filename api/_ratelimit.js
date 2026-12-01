@@ -15,6 +15,7 @@
 const ALLOWED_ORIGINS = [
     'https://appunto.mx',
     'https://www.appunto.mx',
+    'https://webinar.appunto.mx',     // landing del webinar en subdominio (middleware.js)
     'https://appunto-web.vercel.app',
 ];
 
