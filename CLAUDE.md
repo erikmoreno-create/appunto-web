@@ -128,6 +128,7 @@ Webinar con Lexat y RPG Global, jueves 10 de diciembre de 2026, 1:00 a 2:00 PM h
 - Estados por hora (zona -06:00): antes, cuenta regresiva; de 1 a 2 PM, "En vivo ahora"; después, el formulario se vuelve "Pide la grabación".
 - Las fotos de los ponentes y los logos de Lexat y RPG se recortaron del flyer (baja resolución). Si llegan los originales, reemplaza los archivos en `webinar/img/` con el mismo nombre. `og-webinar.png` se hizo con Pillow.
 - Mide `generate_lead` en GA4 y `CompleteRegistration` + `Lead` en el Meta Pixel.
+- Diseño (v2, 1 dic 2026, a pedido de Erik porque la v1 "se veía muy IA"): estilo de póster de evento tomado de referencias de Pinterest. Tipografía Archivo (ancho condensado con `font-stretch`) + IBM Plex Mono, retícula y manchas de luz en el hero, ponentes en escalera de tarjetas de color, registro en forma de boleto, agenda como programa impreso. Sin degradados en texto ni tarjetas de vidrio.
 - Fecha duplicada en: texto visible, JSON-LD `Event`, `INICIO`/`FIN` del script, enlace de Google Calendar, `.ics`, `og-webinar.png` y `llms.txt`. Si cambia, cámbialas todas. Después del evento, retira la página del sitemap o déjala como página de grabación.
 
 ## Backend y secretos
