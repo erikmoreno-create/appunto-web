@@ -85,7 +85,7 @@ srv.listen(0, async () => {
     process.env.ODOO_USER = "u";
     process.env.ODOO_API_KEY = "k";
 
-    let llamadasOpenAI = 0, leads = 0, fugas = [];
+    let llamadasOpenAI = 0, leads = 0, fugas = [], llamadasOdoo = [];
     let odooDevuelveLead = true;
     const fetchReal = globalThis.fetch;
     globalThis.fetch = (url, opts) => {
@@ -98,7 +98,9 @@ srv.listen(0, async () => {
             });
         }
         if (u.includes("odoo.simulado.invalid")) {
-            const esAuth = JSON.parse(opts.body).params.method === "authenticate";
+            const cuerpo = JSON.parse(opts.body);
+            llamadasOdoo.push(cuerpo.params.args);
+            const esAuth = cuerpo.params.method === "authenticate";
             if (!esAuth && odooDevuelveLead) leads++;
             return Promise.resolve({
                 ok: true,
@@ -262,6 +264,31 @@ srv.listen(0, async () => {
     check("responde 502, no 200", r12.code, 502);
     check("no promete un registro inexistente", r12.body.success === undefined, "true");
     odooDevuelveLead = true;
+
+    // --- 12b. Campana: origen y etiquetas de una lista cerrada ---------------
+    console.log("\n12b) La campana del webinar etiqueta el lead; una clave ajena no");
+    ({ chat, contact } = cargarAmbos());
+    const altaDe = () => llamadasOdoo.filter(a => a[3] === "crm.lead" && a[4] === "create").pop();
+    const nombresCreados = () => llamadasOdoo.filter(a => a[4] === "search").map(a => a[3] + ":" + a[5][0][0][2]);
+    llamadasOdoo = [];
+    const rW = fakeRes();
+    await contact(lead("60.60.60.60", { campana: "webinar-reforma-laboral-2027", empleados: "51-200" }), rW);
+    const altaW = altaDe()[5][0];
+    check("responde 200", rW.code, 200);
+    check("lleva origen (source_id)", typeof altaW.source_id, "number");
+    check("lleva 2 etiquetas", altaW.tag_ids && altaW.tag_ids[0][2].length, 2);
+    check("busca los nombres de la lista", nombresCreados().join(" | "),
+          "utm.source:Webinar | crm.tag:Webinar Reforma Laboral 2027 | crm.tag:Empleados 51-200");
+    llamadasOdoo = [];
+    const rX = fakeRes();
+    await contact(lead("61.61.61.61", { campana: "etiqueta-inventada", empleados: "<script>" }), rX);
+    const altaX = altaDe()[5][0];
+    check("clave ajena: igual crea el lead", rX.code, 200);
+    check("clave ajena: sin etiquetas", altaX.tag_ids === undefined && altaX.source_id === undefined, true);
+    llamadasOdoo = [];
+    const rY = fakeRes();
+    await contact(lead("62.62.62.62", { campana: "webinar-reforma-laboral-2027", empleados: "9999" }), rY);
+    check("rango invalido: sin etiqueta de empleados", altaDe()[5][0].tag_ids[0][2].length, 1);
 
     // --- 13. Nada salio de verdad a internet --------------------------------
     console.log("\n13) Ninguna llamada real saliente");

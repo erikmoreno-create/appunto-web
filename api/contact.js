@@ -3,7 +3,8 @@
 // Consumidores (nov 2026): el formulario de la infografia en jornada/index.html
 // (nombre, telefono, correo y, en "reto", que pidio y el tamano de la empresa)
 // y el registro al webinar en webinar/index.html (ademas empresa, y en "reto"
-// puesto, rango de personas, consentimiento y la etiqueta [ReformaLaboral2027]). Escribe en el CRM de produccion: si cambias los campos de CAMPOS,
+// puesto, rango de personas y consentimiento; manda tambien "campana" y
+// "empleados" para que el lead lleve origen y etiquetas, ver CAMPANAS). Escribe en el CRM de produccion: si cambias los campos de CAMPOS,
 // revisa tambien ese formulario.
 
 const { clientIp, verificarCuota, rechazarPorCuota, aplicarCors } = require('./_ratelimit.js');
@@ -24,6 +25,20 @@ const CAMPOS = {
 // estricta rechaza direcciones validas y pierde leads reales, que es peor que
 // dejar pasar una mal escrita.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Campanas que pueden etiquetar su lead en Odoo. El navegador solo manda la
+// clave de la campana y el rango de empleados; los nombres del origen y de las
+// etiquetas viven aqui, en una lista cerrada, para que nadie pueda crear
+// etiquetas u origenes arbitrarios en el CRM de produccion con un POST.
+// Origen = crm.lead.source_id (utm.source); etiquetas = crm.lead.tag_ids.
+// Si no existen en Odoo, se crean la primera vez.
+const CAMPANAS = {
+    'webinar-reforma-laboral-2027': {
+        origen: 'Webinar',
+        etiquetas: ['Webinar Reforma Laboral 2027'],
+        empleados: ['1-10', '11-50', '51-200', '201+'],
+    },
+};
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -57,7 +72,62 @@ function limpiarCampos(body) {
     }
 
     if (!EMAIL_RE.test(datos.email)) return { error: 'El correo no tiene un formato válido.' };
+
+    // Campana opcional. Una clave desconocida no rompe el envio: el lead se
+    // crea igual, solo que sin origen ni etiquetas.
+    const campana = typeof body.campana === 'string' ? CAMPANAS[body.campana] : undefined;
+    if (campana) {
+        datos.campana = campana;
+        datos.empleados = campana.empleados.includes(body.empleados) ? body.empleados : '';
+    }
     return { datos };
+}
+
+// Llamada execute_kw a Odoo. Devuelve result o lanza si Odoo responde error.
+async function odoo(ODOO_URL, ODOO_DB, uid, ODOO_API_KEY, modelo, metodo, args, kwargs) {
+    const r = await fetch(`${ODOO_URL}/jsonrpc`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            jsonrpc: '2.0',
+            method: 'call',
+            params: { service: 'object', method: 'execute_kw', args: [ODOO_DB, uid, ODOO_API_KEY, modelo, metodo, args, kwargs || {}] },
+        }),
+    });
+    if (!r.ok) throw new Error(`Odoo ${modelo}.${metodo} HTTP ${r.status}`);
+    const d = await r.json();
+    if (d.error) throw new Error(`Odoo ${modelo}.${metodo}: ${JSON.stringify(d.error).slice(0, 300)}`);
+    return d.result;
+}
+
+// Busca un registro por nombre exacto y, si no existe, lo crea. Devuelve su id.
+async function buscarOCrear(conn, modelo, nombre) {
+    const hallados = await odoo(...conn, modelo, 'search', [[['name', '=', nombre]]], { limit: 1 });
+    if (Array.isArray(hallados) && hallados.length) return hallados[0];
+    const id = await odoo(...conn, modelo, 'create', [{ name: nombre }]);
+    if (typeof id !== 'number') throw new Error(`Odoo ${modelo}.create sin id`);
+    return id;
+}
+
+// Origen y etiquetas de la campana. Es de mejor esfuerzo: si algo falla, el
+// lead se crea sin ellos, porque perder el registro seria peor que perder la
+// etiqueta (el texto de "reto" trae la misma informacion).
+async function camposDeCampana(conn, campana, empleados) {
+    const extra = {};
+    try {
+        extra.source_id = await buscarOCrear(conn, 'utm.source', campana.origen);
+    } catch (e) {
+        console.error('Origen de campana no asignado:', e.message);
+    }
+    try {
+        const nombres = campana.etiquetas.concat(empleados ? ['Empleados ' + empleados] : []);
+        const ids = [];
+        for (const n of nombres) ids.push(await buscarOCrear(conn, 'crm.tag', n));
+        extra.tag_ids = [[6, 0, ids]];
+    } catch (e) {
+        console.error('Etiquetas de campana no asignadas:', e.message);
+    }
+    return extra;
 }
 
 module.exports = async function handler(req, res) {
@@ -99,7 +169,7 @@ module.exports = async function handler(req, res) {
         return rechazarPorCuota(res, cuota, ip, mensaje);
     }
 
-    const { nombre, empresa, email, telefono, reto } = datos;
+    const { nombre, empresa, email, telefono, reto, campana, empleados } = datos;
 
     try {
         // ── 1. Autenticar vía JSON-RPC con API key ────────────────────────────
@@ -131,7 +201,12 @@ module.exports = async function handler(req, res) {
             return res.status(502).json({ error: HUMAN_FALLBACK });
         }
 
-        // ── 2. Crear el lead en CRM vía execute_kw ────────────────────────────
+        // ── 2. Origen y etiquetas, solo si el formulario es de una campana ─────
+        const extra = campana
+            ? await camposDeCampana([ODOO_URL, ODOO_DB, uid, ODOO_API_KEY], campana, empleados)
+            : {};
+
+        // ── 3. Crear el lead en CRM vía execute_kw ────────────────────────────
         const leadRes = await fetch(`${ODOO_URL}/jsonrpc`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -155,6 +230,7 @@ module.exports = async function handler(req, res) {
                             partner_name: empresa,
                             type:         'opportunity',
                             description:  `Reto principal:\n${escaparHtml(reto)}`,
+                            ...extra,
                         }],
                     ],
                 },
