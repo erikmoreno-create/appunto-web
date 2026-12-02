@@ -5,15 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:webinar-reforma-laboral-2027@appunto.mx
-DTSTAMP:20261201T120000Z
+DTSTAMP:20261202T120000Z
 DTSTART:20261210T190000Z
 DTEND:20261210T200000Z
 SUMMARY:Webinar: Prepara a tu empresa para el año 2027 (reforma laboral)
 DESCRIPTION:Webinar en vivo y gratuito con Lexat\, RPG Global y Appunto.\nJ
- ueves 10 de diciembre\, de 1:00 a 2:00 PM (hora CDMX).\nEl enlace de acces
- o te llega por correo y WhatsApp antes del evento.\nMás información: htt
- ps://appunto.mx/webinar/
-LOCATION:En línea
+ ueves 10 de diciembre\, de 1:00 a 2:00 PM (hora CDMX).\nEnlace de acceso: 
+ https://meet.google.com/vum-bsgz-wbq\nMás información: https://appunto.m
+ x/webinar/
+LOCATION:https://meet.google.com/vum-bsgz-wbq
 URL:https://appunto.mx/webinar/
 STATUS:CONFIRMED
 BEGIN:VALARM
