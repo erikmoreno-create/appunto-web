@@ -784,12 +784,13 @@
         // ── Datos del evento ────────────────────────────────────────────────
         // Si cambia la fecha, cambia tambien el JSON-LD (Event), el texto
         // visible, la imagen og-webinar.png y reforma-laboral-2027.ics.
-        // MEET_URL: pega aqui el enlace fijo de la sala cuando exista; se agrega
-        // al evento de Google Calendar del boton de la pagina de gracias. La
+        // MEET_URL: enlace fijo de la sala (evento de Google Calendar de Erik,
+        // creado el 2 dic 2026). Se muestra solo en la pagina de gracias y va en
+        // el evento de Google Calendar del boton y en el .ics. El texto de la
         // pagina solo dice "en linea": asi se acordo en el Team Back del 1 dic.
         var INICIO = new Date('2026-12-10T13:00:00-06:00').getTime();
         var FIN = new Date('2026-12-10T14:00:00-06:00').getTime();
-        var MEET_URL = '';
+        var MEET_URL = 'https://meet.google.com/vum-bsgz-wbq';
         var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // ── Cuenta regresiva y estado del evento ────────────────────────────
@@ -838,6 +839,15 @@
             '&details=' + encodeURIComponent(detalles) +
             '&location=' + encodeURIComponent(MEET_URL || 'En línea');
         document.querySelector('[data-gcal]').setAttribute('href', gcal);
+        if (MEET_URL) {
+            var listoTexto = document.querySelector('[data-listo-texto]');
+            listoTexto.textContent = 'Este es tu enlace de acceso; el día del evento entra desde aquí: ';
+            var a = document.createElement('a');
+            a.href = MEET_URL; a.target = '_blank'; a.rel = 'noopener';
+            a.textContent = MEET_URL.replace('https://', '');
+            listoTexto.appendChild(a);
+            listoTexto.appendChild(document.createTextNode('. Guárdalo en tu agenda para que no se te pase:'));
+        }
 
         // ── Formulario de registro ──────────────────────────────────────────
         // Crea un lead en el CRM de Odoo a traves de /api/contact (el mismo
