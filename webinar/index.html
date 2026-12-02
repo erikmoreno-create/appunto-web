@@ -198,13 +198,23 @@
         @keyframes late { 50% { opacity: .3; } }
         .hero h1 { margin-top: 22px; font-size: clamp(60px, 8.6vw, 124px); font-stretch: 62%; font-weight: 900; line-height: .88; text-transform: uppercase; }
         .hero h1 span { display: block; }
-        .hero-sub-largo { font-size: clamp(20px, 1.9vw, 25px); max-width: 30ch; }
+        .hero-sub-largo { font-size: clamp(19px, 1.6vw, 22px) !important; max-width: 44ch; }
         .hero h1 small { display: block; margin-top: 12px; max-width: 46ch; letter-spacing: 0; font-family: var(--body); font-stretch: 100%; font-size: clamp(16px, 1.4vw, 19px); font-weight: 500; line-height: 1.4; text-transform: none; color: rgba(255,255,255,.9); }
         .hero-sub { margin-top: 16px; font-family: var(--display); font-weight: 700; font-size: clamp(24px, 2.7vw, 34px); line-height: 1.15; color: var(--sky); }
         .when { margin-top: 28px; padding-left: 18px; border-left: 4px solid var(--sky); }
         .when b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
         .when span { display: block; margin-top: 4px; font-size: clamp(18px, 1.8vw, 22px); color: rgba(255,255,255,.85); }
         .hero-lede { margin-top: 22px; max-width: 50ch; font-size: 17px; color: rgba(255,255,255,.75); }
+        /* ponentes del hero: fotos grandes con nombre (antes eran 3 caritas encimadas) */
+        .ponentes { display: grid; grid-template-columns: repeat(3, minmax(0, 156px)); gap: 22px; margin-top: 26px; }
+        .ponentes figure { margin: 0; display: grid; justify-items: start; align-content: start; gap: 10px; }
+        .ponentes img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 3px var(--night), 0 0 0 5px rgba(158,211,230,.55), 0 14px 30px -12px rgba(0,0,0,.7); }
+        .ponentes figcaption b { display: block; font-size: 16px; font-weight: 800; line-height: 1.15; color: #fff; }
+        .ponentes figcaption span { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--sky); }
+        .modera { margin-top: 14px; font-size: 14.5px; color: rgba(255,255,255,.75); }
+        .modera b { color: #fff; }
+        @media (min-width: 1025px) { .hero h1 span { white-space: nowrap; } .hero h1 { font-size: clamp(46px, 4.6vw, 70px); } .hero .when { margin-top: 22px; } .hero .when b { font-size: clamp(30px, 2.8vw, 40px); } }
+        @media (max-width: 640px) { .ponentes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .ponentes figure { justify-items: center; text-align: center; } .ponentes img { width: 76px; height: 76px; } .ponentes figcaption b { font-size: 14px; } .ponentes figcaption span { font-size: 12px; } .modera { text-align: center; } }
         .faces { display: flex; align-items: center; gap: 14px; margin-top: 26px; font-size: 15px; color: rgba(255,255,255,.75); }
         .faces div { display: flex; flex: none; }
         .faces img { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--night); }
@@ -506,18 +516,12 @@
                         <b>Jueves 10 de diciembre</b>
                         <span>1:00 – 2:00 PM · hora CDMX · en línea</span>
                     </div>
-                    <ul class="hero-facts">
-                        <li>Reducción gradual de la jornada laboral, rumbo a las 40 horas en 2030.</li>
-                        <li>Registro electrónico de asistencia, obligatorio desde el 1 de enero.</li>
-                    </ul>
-                    <div class="faces">
-                        <div>
-                            <img src="/webinar/img/karina-herrera.webp" alt="" width="240" height="240">
-                            <img src="/webinar/img/grisel-garcia.webp" alt="" width="240" height="240">
-                            <img src="/webinar/img/eduardo-ulloa.webp" alt="" width="240" height="240">
-                        </div>
-                        <p>Karina Herrera, Grisel García y Eduardo Ulloa.<br>Modera Cinthya Flores.</p>
+                    <div class="ponentes" aria-label="Panel">
+                        <figure><img src="/webinar/img/karina-herrera.webp" alt="" width="240" height="240"><figcaption><b>Karina Herrera</b><span>Lexat · Legal</span></figcaption></figure>
+                        <figure><img src="/webinar/img/grisel-garcia.webp" alt="" width="240" height="240"><figcaption><b>Grisel García</b><span>RPG Global · RRHH</span></figcaption></figure>
+                        <figure><img src="/webinar/img/eduardo-ulloa.webp" alt="" width="240" height="240"><figcaption><b>Eduardo Ulloa</b><span>Appunto · Sistemas</span></figcaption></figure>
                     </div>
+                    <p class="modera">Modera: <b>Cinthya Flores</b></p>
                     <div class="hero-cta">
                         <a class="btn btn-pink btn-big" href="#registro" data-evento="registro_hero">Regístrate aquí <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
                     </div>
