@@ -2,7 +2,7 @@
 //
 // Consumidores (nov 2026): el formulario de la infografia en jornada/index.html
 // (nombre, telefono, correo y, en "reto", que pidio y el tamano de la empresa)
-// y el registro al webinar en webinar/index.html (ademas empresa, y en "reto"
+// y, hasta que se retiro en dic 2026, el registro al webinar en webinar/index.html (ademas empresa, y en "reto"
 // puesto, rango de personas y consentimiento; manda tambien "campana" y
 // "empleados" para que el lead lleve origen y etiquetas, ver CAMPANAS). Escribe en el CRM de produccion: si cambias los campos de CAMPOS,
 // revisa tambien ese formulario.
