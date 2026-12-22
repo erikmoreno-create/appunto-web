@@ -245,7 +245,7 @@
         .law-head .lead { margin-top: 16px; }
         .law-facts { list-style: none; margin: 34px 0 0; padding: 0; counter-reset: dato; }
         .law-facts li { counter-increment: dato; display: grid; grid-template-columns: 44px 1fr; gap: 6px 14px; padding: 20px 0; border-top: 1px solid var(--line); }
-        .law-facts li::before { content: "0" counter(dato); grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--violet); padding-top: 3px; }
+        .law-facts li::before { content: counter(dato); grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--violet); padding-top: 3px; }
         .law-facts b { font-family: var(--display); font-size: 19px; letter-spacing: -.01em; color: var(--ink); }
         .law-facts p { color: var(--muted); font-size: 15.5px; }
         .law-facts small { display: block; margin-top: 6px; font-size: 13px; color: #7A8284; }
