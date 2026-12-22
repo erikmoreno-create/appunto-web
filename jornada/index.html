@@ -14,7 +14,7 @@
     <script async src="/meta-pixel.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Registro electrónico de jornada laboral en Odoo | Appunto</title>
-    <meta name="description" content="Desde el 1 de enero de 2027 las empresas deben registrar de forma electrónica la entrada y salida de cada trabajador. En Appunto lo dejamos listo en Odoo, conectado a tu nómina.">
+    <meta name="description" content="Si tu empresa tiene más de 250 personas, el registro electrónico de jornada es obligatorio desde el 1 de mayo de 2027. Lo dejamos listo en Odoo, conectado a tu nómina.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/favicon.svg">
     <link rel="canonical" href="https://appunto.mx/jornada/">
@@ -23,13 +23,13 @@
     <meta property="og:locale" content="es_MX">
     <meta property="og:url" content="https://appunto.mx/jornada/">
     <meta property="og:title" content="Registro electrónico de jornada laboral en Odoo | Appunto">
-    <meta property="og:description" content="El registro de jornada es obligatorio desde el 1 de enero de 2027. Lo dejamos listo en Odoo, con tus horarios, horas extra y nómina.">
+    <meta property="og:description" content="Obligatorio desde el 1 de mayo de 2027 para empresas de más de 250 personas. Lo dejamos listo en Odoo, con tus turnos, horas extra y nómina.">
     <meta property="og:image" content="https://appunto.mx/images/og-appunto.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Registro electrónico de jornada laboral en Odoo | Appunto">
-    <meta name="twitter:description" content="El registro de jornada es obligatorio desde el 1 de enero de 2027. Lo dejamos listo en Odoo, con tus horarios, horas extra y nómina.">
+    <meta name="twitter:description" content="Obligatorio desde el 1 de mayo de 2027 para empresas de más de 250 personas. Lo dejamos listo en Odoo, con tus turnos, horas extra y nómina.">
     <meta name="twitter:image" content="https://appunto.mx/images/og-appunto.png">
     <meta name="theme-color" content="#0B2431">
 
@@ -58,7 +58,17 @@
                     {
                         "@type": "Question",
                         "name": "¿La STPS ya publicó las reglas del registro?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "Todavía no. Se espera que publique los lineamientos en diciembre de 2026. La obligación ya está en la ley desde mayo; configuramos Odoo para que puedas adaptarte a lo que definan." }
+                        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Se publicaron en el DOF el 16 de diciembre de 2026 y entran en vigor el 1 de enero de 2027. El registro electrónico será obligatorio por etapas: desde el 1 de mayo de 2027 para empresas de 251 personas o más, desde el 1 de enero de 2029 para las de 51 a 250 y desde el 1 de enero de 2030 para las de 11 a 50." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "¿Todo mi personal tiene que registrarse?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "No. Las reglas de la STPS exceptúan del registro electrónico al personal de confianza y a puestos como directores, gerentes, jefes de departamento y supervisores de área, y también a vendedores que trabajan fuera de la empresa. La excepción es solo para el registro: los límites de jornada, los descansos y las horas extra se siguen cumpliendo." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "¿Qué datos debe guardar el registro?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "La fecha, la hora de inicio y de fin, las horas ordinarias y extraordinarias, las incidencias y, en su caso, los descansos. También el nombre, la CURP y el puesto de cada persona, y los datos de la empresa. El sistema debe poder exportarlos en PDF y en JSON o CSV." }
                     },
                     {
                         "@type": "Question",
@@ -67,8 +77,8 @@
                     },
                     {
                         "@type": "Question",
-                        "name": "Mi empresa es pequeña, ¿también me aplica?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "La obligación está en la Ley Federal del Trabajo para los patrones. La STPS podría definir etapas o excepciones en sus lineamientos; mientras tanto, prepararte te evita prisas y multas." }
+                        "name": "Mi empresa tiene 250 personas o menos, ¿también me aplica?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Sí, pero después. Si son de 51 a 250 personas, el registro electrónico te toca desde el 1 de enero de 2029; si son de 11 a 50, desde el 1 de enero de 2030. Los centros de trabajo de 1 a 10 personas están exceptuados, aunque pueden adoptarlo de forma voluntaria. La reducción de la jornada y los topes de horas extra sí te aplican." }
                     },
                     {
                         "@type": "Question",
@@ -83,7 +93,7 @@
                     {
                         "@type": "Question",
                         "name": "¿Mis colaboradores pueden ver sus horas?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "La ley no lo exige de forma explícita, pero para que el registro sirva como prueba plena debe estar acordado con tu equipo, y se recomienda darles acceso a sus registros. Podemos configurarlo para que cada persona consulte sus horas y reciba avisos por WhatsApp." }
+                        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Las reglas de la STPS establecen que cada persona puede consultar sus registros y pedir una aclaración o corrección dentro de los 15 días siguientes. Además, para que el registro sirva como prueba plena debe estar acordado con tu equipo. Podemos configurarlo para que cada persona consulte sus horas y reciba avisos por WhatsApp." }
                     },
                     {
                         "@type": "Question",
@@ -245,10 +255,16 @@
         .law-head .lead { margin-top: 16px; }
         .law-facts { list-style: none; margin: 34px 0 0; padding: 0; counter-reset: dato; }
         .law-facts li { counter-increment: dato; display: grid; grid-template-columns: 44px 1fr; gap: 6px 14px; padding: 20px 0; border-top: 1px solid var(--line); }
-        .law-facts li::before { content: "0" counter(dato); grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--violet); padding-top: 3px; }
+        .law-facts li::before { content: counter(dato); grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--violet); padding-top: 3px; }
         .law-facts b { font-family: var(--display); font-size: 19px; letter-spacing: -.01em; color: var(--ink); }
         .law-facts p { color: var(--muted); font-size: 15.5px; }
         .law-facts small { display: block; margin-top: 6px; font-size: 13px; color: #7A8284; }
+        .etapas { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+        .etapas th { padding: 0 0 6px; text-align: left; font-size: 13px; font-weight: 600; color: #7A8284; }
+        .etapas td { padding: 7px 0; color: var(--muted); }
+        .etapas tbody tr:nth-child(odd) td { background: var(--paper-2); }
+        .etapas th:first-child, .etapas td:first-child { padding-left: 10px; }
+        .etapas td:last-child { font-weight: 600; color: var(--ink); }
         .stairs { position: relative; margin: 0; padding: 26px 26px 20px; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); }
         .stairs-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; color: var(--muted); }
         .stairs-title b { font-family: var(--display); font-size: 16px; color: var(--ink); }
@@ -366,7 +382,7 @@
         .process.on .step:nth-child(1) .hex { transition-delay: .3s; }
         .process.on .step:nth-child(2) .hex { transition-delay: .9s; }
         .process.on .step:nth-child(3) .hex { transition-delay: 1.5s; }
-        .step-num { position: absolute; left: 50%; top: 6px; transform: translateX(-118%); font-family: var(--display); font-weight: 800; font-size: 120px; line-height: 1; letter-spacing: -.05em; color: var(--calypso); opacity: .08; user-select: none; }
+        .step-num { position: absolute; left: 50%; top: 6px; transform: translateX(calc(-100% - 25px)); font-family: var(--display); font-weight: 800; font-size: 120px; line-height: 1; letter-spacing: -.05em; color: var(--calypso); opacity: .08; user-select: none; }
         .step:nth-child(2) .step-num { top: 66px; color: var(--violet); }
         .step-when { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); }
         .step h3 { margin-top: 6px; }
@@ -699,6 +715,31 @@
             .flota-wa { width: 50px; height: 50px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; background: #25D366; box-shadow: 0 12px 24px -10px rgba(0,0,0,.4); font-size: 0; }
             .flota-wa svg { width: 28px; height: 28px; color: #fff; }
             footer { padding-bottom: 84px; }
+            /* Celular: el botón de agendar cabe en la primera pantalla */
+            .hero-in { padding-block: 24px 48px; gap: 36px; }
+            .deadline { font-size: 12.5px; line-height: 1.35; gap: 8px; padding-right: 12px; }
+            .deadline b { font-size: 12px; padding: 3px 8px; }
+            .hero h1 { font-size: 32px; margin-top: 16px; }
+            .hero-multa { margin-top: 16px; padding: 12px 14px; }
+            .hero-sub { margin-top: 16px; font-size: 16px; }
+            .hero-ctas { margin-top: 20px; }
+            .hero-note { margin-top: 20px; }
+            .section { padding-block: 56px; }
+            .law-facts { margin-top: 24px; }
+            .law-facts li { grid-template-columns: 20px minmax(0, 1fr); gap: 4px 10px; padding: 16px 0; }
+            .etapas td, .etapas th { white-space: nowrap; }
+            .modules { margin-top: 28px; }
+            .cover { display: none; }
+            /* Listas con el icono a un lado, para que ocupen menos alto */
+            .gains { margin-top: 28px; }
+            .gain { display: grid; grid-template-columns: 26px 1fr; column-gap: 14px; }
+            .gain svg { grid-row: span 2; margin-top: 2px; }
+            .gain b { margin-top: 0; }
+            /* Módulos: tarjetas que se deslizan de lado */
+            .modules { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; margin-inline: -20px; padding: 4px 20px 16px; -webkit-overflow-scrolling: touch; }
+            .module { flex: 0 0 82%; scroll-snap-align: start; }
+            .module.reveal { opacity: 1; transform: none; }
+            .foot-links a, .foot-bottom a { display: inline-block; padding-block: 10px; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -764,10 +805,10 @@
             </div>
             <div class="wrap hero-in">
                 <div>
-                    <p class="deadline"><b><span class="pulse" aria-hidden="true"></span><span data-dias-corto>—</span></b> El registro de jornada es obligatorio el 1 de enero de 2027</p>
-                    <h1>La reforma a la Ley Federal del Trabajo obliga a tu empresa a <em>registrar la jornada</em> de cada trabajador.</h1>
-                    <p class="hero-multa"><b>Multas de 250 a 5,000 UMA</b> si no llevas el registro electrónico de entradas y salidas, lo alteras o rebasas los límites de la jornada. <small>Art. 994 de la Ley Federal del Trabajo.</small></p>
-                    <p class="hero-sub">En Appunto lo dejamos listo en Odoo y le sumamos IA: si alguien no registra su salida, le llega un WhatsApp para corregirlo, y tú ves las desviaciones antes de que sean un problema.</p>
+                    <p class="deadline"><b><span class="pulse" aria-hidden="true"></span><span data-dias-corto>—</span></b> Empresas de más de 250 personas: 1 de mayo de 2027</p>
+                    <h1>La reforma laboral te obliga a llevar <em>registro electrónico</em> de jornada.</h1>
+                    <p class="hero-multa"><b>Multas de 250 a 5,000 UMA</b> si no lo llevas cuando te corresponde, lo alteras o rebasas los límites de la jornada. <small>Art. 994 de la Ley Federal del Trabajo.</small></p>
+                    <p class="hero-sub">Lo dejamos listo en Odoo, con tus turnos y sedes y conectado a tu nómina. Si alguien no registra su salida, la IA le escribe por WhatsApp, sin que Recursos Humanos lo persiga.</p>
                     <div class="hero-ctas">
                         <a class="btn btn-light" href="https://appunto-mx.odoo.com/book/EU30" target="_blank" rel="noopener" data-evento="agenda_hero">Agenda una llamada <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
                         <a class="btn btn-ghost" href="#operacion">Mira cómo funciona</a>
@@ -789,7 +830,7 @@
                         </div>
                         <div class="crew">
                             <div class="crew-faces" data-turno></div>
-                            <p><b data-turno-n>14</b> de 16 en turno <span>· 1 por revisar</span></p>
+                            <p><b data-turno-n>312</b> de 318 en turno <span>· 1 por revisar</span></p>
                         </div>
                         <ul class="rows" data-filas aria-live="off">
                             <li class="row" data-p="ana"><span class="avatar"></span><div><strong>Ana Ramírez</strong><span class="meta">Kiosco · Acceso principal</span></div><span class="chip in">Entrada 07:52</span></li>
@@ -813,9 +854,9 @@
         </section>
 
         <!-- Cuenta regresiva -->
-        <section class="countdown" aria-label="Tiempo restante para el 1 de enero de 2027">
+        <section class="countdown" aria-label="Tiempo restante para el 1 de mayo de 2027">
             <div class="wrap countdown-in">
-                <p class="countdown-label">El registro de jornada es obligatorio en<small>1 de enero de 2027</small></p>
+                <p class="countdown-label">El registro electrónico empieza en<small>1 de mayo de 2027 · empresas de 251 personas o más</small></p>
                 <div class="units" data-cuenta>
                     <div class="unit"><b data-u="d">—</b><span>días</span></div>
                     <div class="unit"><b data-u="h">—</b><span>horas</span></div>
@@ -832,10 +873,21 @@
                 <div class="law-head reveal">
                     <span class="eyebrow">Lo que está en juego</span>
                     <h2>La jornada baja dos horas cada año. Y hay que probarlo.</h2>
-                    <p class="lead">La reforma recorta la semana laboral de forma escalonada hasta llegar a 40 horas. El registro electrónico es como demuestras que cumples cada tope.</p>
+                    <p class="lead">La reforma recorta la semana laboral de forma escalonada hasta llegar a 40 horas. El registro electrónico es como demuestras que cumples cada tope, en cada turno y en cada sede.</p>
                     <ol class="law-facts">
-                        <li><b>Es exigible desde el 1 de enero de 2027</b><p>Ese día la jornada máxima baja a 46 horas a la semana, en camino a 40 horas en 2030.</p></li>
-                        <li><b>Multas de 250 a 5,000 UMA</b><p>Por no llevar el registro, alterarlo o rebasar los límites de la jornada.<small>Art. 994 de la Ley Federal del Trabajo.</small></p></li>
+                        <li><b>La jornada baja a 46 horas el 1 de enero de 2027</b><p>Es el primer recorte, en camino a 40 horas en 2030.</p></li>
+                        <li><b>Las empresas de más de 250 personas van primero</b><div>
+                            <table class="etapas">
+                                <thead><tr><th scope="col">Personas</th><th scope="col">Obligatorio desde</th></tr></thead>
+                                <tbody>
+                                    <tr><td>251 o más</td><td>1 de mayo de 2027</td></tr>
+                                    <tr><td>51 a 250</td><td>1 de enero de 2029</td></tr>
+                                    <tr><td>11 a 50</td><td>1 de enero de 2030</td></tr>
+                                    <tr><td>1 a 10</td><td>Exceptuada</td></tr>
+                                </tbody>
+                            </table>
+                            <p><small>También hay actividades y puestos exceptuados, como el personal de confianza. <a href="https://dof.gob.mx/nota_detalle.php?codigo=5807804&amp;fecha=16/12/2026" target="_blank" rel="noopener">Consulta las reglas de la STPS en el DOF</a>.</small></p></div></li>
+                        <li><b>Multas de 250 a 5,000 UMA</b><p>Por no llevar el registro cuando ya te corresponde, alterarlo o rebasar los límites de la jornada.<small>Art. 994 de la Ley Federal del Trabajo.</small></p></li>
                         <li><b>Puede ser tu mejor prueba</b><p>Si el registro está acordado con tu equipo, sirve como prueba plena en una demanda laboral.</p></li>
                     </ol>
                 </div>
@@ -843,7 +895,7 @@
                     <figcaption class="stairs-title"><b>Horas máximas por semana</b><span>Calendario de la reforma</span></figcaption>
                     <div class="stairs-bars" aria-hidden="true">
                         <div class="stair" style="--h:100%;--n:0"><b>48<small>h</small></b><i></i></div>
-                        <div class="stair now" style="--h:84%;--n:1"><span class="stairs-flag">Registro obligatorio</span><b>46<small>h</small></b><i></i></div>
+                        <div class="stair now" style="--h:84%;--n:1"><span class="stairs-flag">Desde el 1 de enero</span><b>46<small>h</small></b><i></i></div>
                         <div class="stair" style="--h:68%;--n:2"><b>44<small>h</small></b><i></i></div>
                         <div class="stair" style="--h:52%;--n:3"><b>42<small>h</small></b><i></i></div>
                         <div class="stair" style="--h:36%;--n:4"><b>40<small>h</small></b><i></i></div>
@@ -851,6 +903,25 @@
                     <div class="stairs-years" aria-hidden="true"><span>Hoy</span><span class="now">2027</span><span>2028</span><span>2029</span><span>2030</span></div>
                     <p class="stairs-note">El tope de horas extra también cambia cada año. Lo configuramos en Odoo para que se ajuste solo.</p>
                 </figure>
+            </div>
+        </section>
+
+        <!-- Lista de Recursos Humanos -->
+        <section class="section" id="lista-rrhh" style="padding-top:0">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Para Recursos Humanos</span>
+                    <h2>Lo que tienes que dejar listo antes del 1 de mayo.</h2>
+                    <p class="lead">Instalar un checador no basta. Las reglas de la STPS piden más.</p>
+                </div>
+                <div class="gains">
+                    <div class="gain reveal"><svg aria-hidden="true"><use href="#i-doc"/></svg><b>Contratos al día</b><p>Los contratos, y el colectivo si tienes, deben incluir el uso del registro electrónico.</p></div>
+                    <div class="gain reveal"><svg aria-hidden="true"><use href="#i-users"/></svg><b>Personal capacitado</b><p>Cada persona debe saber registrar su entrada y salida, reportar incidencias y consultar sus horas.</p></div>
+                    <div class="gain reveal"><svg aria-hidden="true"><use href="#i-finger"/></svg><b>Aviso de privacidad</b><p>Si vas a usar huella o rostro, tienes que informarlo antes a tu personal.</p></div>
+                    <div class="gain reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><b>Aclaraciones en orden</b><p>Tu personal tiene 15 días para pedir que se corrija un registro, y cada cambio debe quedar guardado.</p></div>
+                    <div class="gain reveal"><svg aria-hidden="true"><use href="#i-chart"/></svg><b>Registros para la autoridad</b><p>Se conservan al menos el último año y uno más después de una baja, y se entregan cuando los pidan.</p></div>
+                </div>
+                <p class="modules-note reveal">En Appunto nos encargamos del sistema y de la capacitación. Los contratos y el aviso de privacidad los define tu área jurídica.</p>
             </div>
         </section>
 
@@ -902,7 +973,7 @@
         <section class="section" id="operacion" style="background:var(--paper-2)">
             <div class="wrap">
                 <div class="section-head reveal">
-                    <span class="eyebrow">No importa tu giro ni tu tamaño</span>
+                    <span class="eyebrow">Para cada sede y cada turno</span>
                     <h2>Elige cómo checa tu equipo.</h2>
                     <p class="lead">Odoo registra la jornada de cuatro formas, y se pueden combinar. Toca una para ver cómo funciona y para qué operación conviene.</p>
                 </div>
@@ -931,7 +1002,7 @@
             <div class="wrap">
                 <div class="section-head reveal">
                     <span class="eyebrow">Los módulos de Odoo que te ponen en regla</span>
-                    <h2>Empieza por lo básico. Crece a tu ritmo.</h2>
+                    <h2>Empieza por lo que vence el 1 de mayo.</h2>
                     <p class="lead">Arrancas con lo que la ley te pide y sumas el resto cuando tenga sentido para tu operación.</p>
                 </div>
                 <div class="modules">
@@ -1011,22 +1082,22 @@
                     <svg class="wave" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0,104 C80,64 120,40 200,40 C350,40 450,130 600,130 C750,130 850,40 1000,40 C1080,40 1120,64 1200,104"/></svg>
                 <ol class="steps">
                     <li class="step">
-                        <div class="step-head"><span class="step-num" aria-hidden="true">01</span><span class="hex"><svg aria-hidden="true"><use href="#i-users"/></svg></span></div>
+                        <div class="step-head"><span class="step-num" aria-hidden="true">1</span><span class="hex"><svg aria-hidden="true"><use href="#i-users"/></svg></span></div>
                         <p class="step-when">Paso 1 · Semana 1</p>
                         <h3>Llamada de diagnóstico</h3>
-                        <p>Personas, turnos, ubicaciones y cómo registran hoy su jornada.</p>
+                        <p>Personas, turnos, sedes, nómina y cómo registran hoy su jornada.</p>
                     </li>
                     <li class="step">
-                        <div class="step-head"><span class="step-num" aria-hidden="true">02</span><span class="hex"><svg aria-hidden="true"><use href="#i-grid"/></svg></span></div>
+                        <div class="step-head"><span class="step-num" aria-hidden="true">2</span><span class="hex"><svg aria-hidden="true"><use href="#i-grid"/></svg></span></div>
                         <p class="step-when">Paso 2 · Implementación</p>
                         <h3>Configuración a tu medida</h3>
                         <p>Odoo con tus horarios, reglas de horas extra y forma de checar.</p>
                     </li>
                     <li class="step">
-                        <div class="step-head"><span class="step-num" aria-hidden="true">03</span><span class="hex"><svg aria-hidden="true"><use href="#i-check"/></svg></span></div>
+                        <div class="step-head"><span class="step-num" aria-hidden="true">3</span><span class="hex"><svg aria-hidden="true"><use href="#i-check"/></svg></span></div>
                         <p class="step-when">Paso 3 · Arranque</p>
                         <h3>Capacitación y acompañamiento</h3>
-                        <p>Tu equipo checa desde el día uno y ajustamos cuando la STPS publique sus lineamientos.</p>
+                        <p>Tu equipo checa desde el día uno y revisamos contigo las reglas que publicó la STPS.</p>
                     </li>
                 </ol>
                 </div>
@@ -1078,7 +1149,7 @@
                         </form>
                         <div class="done" data-listo hidden tabindex="-1">
                             <h4><svg aria-hidden="true"><use href="#i-check"/></svg>¡Listo! Aquí está tu infografía.</h4>
-                            <p>La versión para empresa <span data-listo-tam></span>: las 10 cosas que debes saber y una lista para preparar el 1 de enero. Si quieres revisar tu caso, agenda tu llamada.</p>
+                            <p>La versión para empresa <span data-listo-tam></span>: las 10 cosas que debes saber y una lista para prepararte. Si quieres revisar tu caso, agenda tu llamada.</p>
                             <div class="done-ctas">
                                 <a class="btn btn-primary" href="/jornada/infografias/reforma-40-horas-mediana.pdf" download data-listo-pdf data-evento="descarga_infografia"><svg aria-hidden="true"><use href="#i-doc"/></svg>Descargar PDF</a>
                                 <a class="btn btn-outline" href="https://appunto-mx.odoo.com/book/EU30" target="_blank" rel="noopener" data-evento="agenda_infografia">Agenda una llamada</a>
@@ -1101,15 +1172,23 @@
                 <div class="faq reveal">
                     <details>
                         <summary>¿La STPS ya publicó las reglas del registro?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
-                        <p>Todavía no. Se espera que publique los lineamientos en diciembre de 2026. La obligación ya está en la ley desde mayo; configuramos Odoo para que puedas adaptarte a lo que definan.</p>
+                        <p>Sí. Se publicaron en el DOF el 16 de diciembre de 2026 y entran en vigor el 1 de enero de 2027. El registro electrónico será obligatorio por etapas: desde el 1 de mayo de 2027 para empresas de 251 personas o más, desde el 1 de enero de 2029 para las de 51 a 250 y desde el 1 de enero de 2030 para las de 11 a 50.</p>
+                    </details>
+                    <details>
+                        <summary>¿Todo mi personal tiene que registrarse?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
+                        <p>No. Las reglas de la STPS exceptúan del registro electrónico al personal de confianza y a puestos como directores, gerentes, jefes de departamento y supervisores de área, y también a vendedores que trabajan fuera de la empresa. La excepción es solo para el registro: los límites de jornada, los descansos y las horas extra se siguen cumpliendo.</p>
+                    </details>
+                    <details>
+                        <summary>¿Qué datos debe guardar el registro?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
+                        <p>La fecha, la hora de inicio y de fin, las horas ordinarias y extraordinarias, las incidencias y, en su caso, los descansos. También el nombre, la CURP y el puesto de cada persona, y los datos de la empresa. El sistema debe poder exportarlos en PDF y en JSON o CSV.</p>
                     </details>
                     <details>
                         <summary>¿Necesito comprar un reloj checador físico?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
                         <p>No necesariamente. La ley pide que el registro sea electrónico, no un aparato en particular. Según tu operación, puede ser la computadora, un kiosco en tablet, un lector de huella o la app móvil.</p>
                     </details>
                     <details>
-                        <summary>Mi empresa es pequeña, ¿también me aplica?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
-                        <p>La obligación está en la Ley Federal del Trabajo para los patrones. La STPS podría definir etapas o excepciones en sus lineamientos; mientras tanto, prepararte te evita prisas y multas.</p>
+                        <summary>Mi empresa tiene 250 personas o menos, ¿también me aplica?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
+                        <p>Sí, pero después. Si son de 51 a 250 personas, el registro electrónico te toca desde el 1 de enero de 2029; si son de 11 a 50, desde el 1 de enero de 2030. Los centros de trabajo de 1 a 10 personas están exceptuados, aunque pueden adoptarlo de forma voluntaria. La reducción de la jornada y los topes de horas extra sí te aplican.</p>
                     </details>
                     <details>
                         <summary>Ya uso Odoo, ¿me sirve?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
@@ -1121,7 +1200,7 @@
                     </details>
                     <details>
                         <summary>¿Mis colaboradores pueden ver sus horas?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
-                        <p>La ley no lo exige de forma explícita, pero para que el registro sirva como prueba plena debe estar acordado con tu equipo, y se recomienda darles acceso a sus registros. Podemos configurarlo para que cada persona consulte sus horas y reciba avisos por WhatsApp.</p>
+                        <p>Sí. Las reglas de la STPS establecen que cada persona puede consultar sus registros y pedir una aclaración o corrección dentro de los 15 días siguientes. Además, para que el registro sirva como prueba plena debe estar acordado con tu equipo. Podemos configurarlo para que cada persona consulte sus horas y reciba avisos por WhatsApp.</p>
                     </details>
                     <details>
                         <summary>¿Cuánto tarda la implementación?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
@@ -1135,9 +1214,9 @@
         <section class="section closing">
             <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="wrap">
-                <p class="days reveal"><span>Faltan</span><b data-dias>—</b><span>días</span></p>
-                <h2 class="reveal">No te preocupes por el 1 de enero. Ocúpate hoy.</h2>
-                <p class="reveal">En una llamada revisamos tu operación y te decimos cómo dejar listo tu registro de jornada en Odoo.</p>
+                <p class="days reveal"><span>Faltan</span><b data-dias>—</b><span>días para el 1 de mayo</span></p>
+                <h2 class="reveal">Tu empresa va en la primera etapa. Empieza hoy.</h2>
+                <p class="reveal">En una llamada revisamos tus turnos, sedes y nómina, y te decimos qué te falta para llegar listo al 1 de mayo.</p>
                 <div class="hero-ctas reveal">
                     <a class="btn btn-light" href="https://appunto-mx.odoo.com/book/EU30" target="_blank" rel="noopener" data-evento="agenda_cierre">Agenda tu llamada gratis <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
                     <a class="btn btn-ghost" href="https://wa.me/524429253989?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20registro%20electr%C3%B3nico%20de%20asistencia" target="_blank" rel="noopener" data-evento="whatsapp_cierre">o habla con nosotros</a>
@@ -1150,7 +1229,7 @@
         <div class="wrap foot-in">
             <div>
                 <img src="../logos/White%20logo%20-%20no%20background.svg" alt="Appunto" width="128" height="80">
-                <p class="foot-legal">Información basada en la reforma a la Ley Federal del Trabajo publicada en el DOF el 1 de mayo de 2026. Los lineamientos de la STPS sobre el registro electrónico de jornada están pendientes de publicación. Este contenido es informativo y no constituye asesoría legal. Odoo es una marca de Odoo S.A.</p>
+                <p class="foot-legal">Información basada en la reforma a la Ley Federal del Trabajo publicada en el DOF el 1 de mayo de 2026 y en las disposiciones de la STPS sobre el registro electrónico de la jornada laboral, publicadas en el DOF el 16 de diciembre de 2026. Este contenido es informativo y no constituye asesoría legal. Odoo es una marca de Odoo S.A.</p>
             </div>
             <div class="foot-links">
                 <a href="https://appunto-mx.odoo.com/book/EU30" target="_blank" rel="noopener">Agenda una llamada</a>
@@ -1183,8 +1262,8 @@
         'use strict';
         var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // ── Cuenta regresiva al 1 de enero de 2027, hora del centro de México ──
-        var META = new Date('2027-01-01T00:00:00-06:00').getTime();
+        // ── Cuenta regresiva al 1 de mayo de 2027 (primera etapa: 251 personas o más), hora del centro de México ──
+        var META = new Date('2027-05-01T00:00:00-06:00').getTime();
         var u = {};
         document.querySelectorAll('[data-u]').forEach(function (el) { u[el.getAttribute('data-u')] = el; });
         function dos(n) { return n < 10 ? '0' + n : String(n); }
@@ -1263,10 +1342,10 @@
         ['ana', 'jorge', 'carlos', 'karla', 'hugo', 'rosa'].forEach(function (k) {
             turno.insertAdjacentHTML('beforeend', '<span class="crew-face">' + Caras.svg(Caras.gente[k]) + '</span>');
         });
-        turno.insertAdjacentHTML('beforeend', '<span class="crew-more" data-turno-mas>+8</span>');
-        var enTurno = 14, extra = 8;
+        turno.insertAdjacentHTML('beforeend', '<span class="crew-more" data-turno-mas>+306</span>');
+        var enTurno = 312, extra = 306;
         function sumaTurno(ev) {
-            if (ev.chip !== 'in' || enTurno >= 16) return;
+            if (ev.chip !== 'in' || enTurno >= 318) return;
             enTurno++; extra++;
             turnoN.textContent = enTurno;
             var mas = turno.querySelector('[data-turno-mas]');
@@ -1304,8 +1383,8 @@
             movil: {
                 metodo: 'Ideal para equipo en campo y home office',
                 titulo: 'Registran desde el celular, donde estén',
-                desc: 'Vendedores, técnicos, cuadrillas o quien trabaja desde casa checan con la app de Odoo. Se guarda la hora y la ubicación aproximada de cada registro.',
-                puntos: ['Ubicación solo al momento de checar', 'Para rutas, obra, visitas a clientes o home office', 'Recordatorio si la jornada se extiende de más']
+                desc: 'Técnicos, cuadrillas o quien trabaja desde casa checan con la app de Odoo. Se guarda la hora y la ubicación aproximada de cada registro.',
+                puntos: ['Ubicación solo al momento de checar', 'Para obra, servicio en sitio o home office', 'Recordatorio si la jornada se extiende de más']
             }
         };
         var tabs = Array.prototype.slice.call(document.querySelectorAll('.ops-tab'));

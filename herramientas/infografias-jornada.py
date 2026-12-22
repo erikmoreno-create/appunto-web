@@ -21,20 +21,20 @@ COMUNES = [
     ('El sueldo no se toca',
      'Reducir la jornada no puede implicar bajar sueldos ni prestaciones. Aguinaldo, vacaciones y prima vacacional se quedan igual.',
      'Transitorio séptimo'),
-    ('Registrar la jornada ya es obligación',
-     'Debes registrar <b>de forma electrónica</b> la hora de inicio y de fin de la jornada de cada persona y entregar ese registro a la autoridad cuando lo pida.',
-     'Art. 132, fr. XXXIV, LFT'),
-    ('La STPS fijará las reglas finas',
-     'Sus disposiciones generales definirán el alcance, las excepciones y el formato del registro, y aplican desde el <b>1 de enero de 2027</b>. Se esperan en diciembre de 2026.',
-     'Transitorio quinto'),
+    ('El registro electrónico llega por etapas',
+     'Será obligatorio desde el <b>1 de mayo de 2027</b> para empresas de 251 personas o más, desde <b>enero de 2029</b> para las de 51 a 250 y desde <b>enero de 2030</b> para las de 11 a 50.',
+     'Art. 132, fr. XXXIV, LFT · Transitorio segundo, disposiciones de la STPS'),
+    ('La STPS ya publicó las reglas',
+     'Salieron en el DOF el <b>16 de diciembre de 2026</b>. Cada empresa elige su sistema, pero debe identificar a cada persona, guardar fecha y hora exactas y conservar el rastro de cada cambio.',
+     'Disposición séptima, STPS'),
     ('Las multas no son menores',
-     'No llevar el registro, alterarlo o rebasar la jornada se sanciona con <b>250 a 5,000 UMA</b>: de unos $29 mil a casi $587 mil pesos con la UMA de 2026.',
+     'No llevar el registro cuando ya te corresponde, alterarlo o rebasar la jornada se sanciona con <b>250 a 5,000 UMA</b>: de unos $29 mil a casi $587 mil pesos con la UMA de 2026.',
      'Art. 994, fr. IV Bis, LFT'),
     ('Las horas extra tienen tope semanal',
      'Dentro del tope se pagan <b>al doble</b>; lo que lo rebase, <b>al triple</b>. Las personas menores de 18 años no pueden trabajar horas extra.',
      'ot'),
     ('Bien hecho, el registro te protege',
-     'Si el registro está acordado con tu equipo, sirve como prueba plena en una demanda laboral. Conviene que cada persona pueda consultar sus horas.',
+     'Si el registro está acordado con tu equipo, sirve como prueba plena en una demanda laboral. Cada persona puede consultar sus registros y pedir correcciones dentro de los 15 días siguientes.',
      None),
 ]
 
@@ -43,12 +43,12 @@ TAMANOS = {
         'nombre': 'Micro', 'rango': '1 a 10 personas', 'ej': 8,
         'archivo': 'Infografia-Reforma40h-Micro.pdf',
         'extra': [
-            ('Ser chico no te exenta',
-             'La obligación es para todo patrón. La STPS podría definir etapas o excepciones, pero mientras no las publique, lo prudente es prepararte.'),
+            ('Tu empresa está exceptuada del registro electrónico',
+             'Los centros de trabajo de 1 a 10 personas no están obligados a llevarlo, aunque pueden adoptarlo de forma voluntaria. Los límites de la jornada, los descansos y las horas extra sí te aplican.'),
             ('No necesitas un reloj checador',
-             'La ley pide un registro electrónico, no un aparato. Un celular o una computadora pueden registrar entradas y salidas con hora y ubicación.'),
+             'Si decides llevar el registro, no hace falta un aparato especial. Un celular o una computadora pueden registrar entradas y salidas con hora y ubicación.'),
             ('Empieza por lo mínimo',
-             'Con dos piezas cumples lo esencial: el expediente de cada persona con su horario y el registro de asistencias. Lo demás se suma después.'),
+             'Con dos piezas tienes orden: el expediente de cada persona con su horario y el registro de asistencias. Lo demás se suma después.'),
         ],
     },
     'pequena': {
@@ -195,13 +195,22 @@ table.ot tr:first-child td{background:#e6eff3;font-weight:600;color:var(--teal-d
 '''
 
 
-LISTA = '''<p class="sec">Tu lista antes del 1 de enero de 2027</p><ul class="todo">''' + ''.join(f'<li><i></i>{x}</li>' for x in [
+CIERRE_LISTA = {
+    'micro': 'Decide si te conviene adoptar el registro de forma voluntaria.',
+    'pequena': 'Prueba el registro con tiempo: te toca el 1 de enero de 2030.',
+    'mediana': 'Prueba el registro con tiempo: te toca el 1 de enero de 2029.',
+    'grande': 'Prueba el registro antes del 1 de mayo de 2027.',
+}
+
+
+def lista(clave):
+    return '<p class="sec">Tu lista para prepararte</p><ul class="todo">' + ''.join(f'<li><i></i>{x}</li>' for x in [
     'Haz la lista de quién trabaja, en qué horario y en qué turno.',
     'Elige cómo va a checar cada grupo: kiosco, computadora o celular.',
     'Define quién aprueba las horas extra y con qué regla.',
     'Acuerda el registro con tu equipo y dales acceso a sus horas.',
     'Ajusta tus turnos a 46 h para 2027 y planea los de 2028.',
-    'Prueba el registro en diciembre y arranca el 1 de enero.',
+    CIERRE_LISTA[clave],
 ]) + '</ul>'
 
 
@@ -229,7 +238,7 @@ def build(clave):
     p2 = card(7, *c[6], wide=True)
     sz = ''.join(card(8 + k, x[0], x[1], None, sz=True, wide=(k == 0)) for k, x in enumerate(t['extra']))
     foot = lambda n: f'<div class="foot"><span><b style="color:#296E8F">APPUNTO</b> · Consultoría de negocio y tecnología · appunto.mx</span><span>{n}/2</span></div>'
-    return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>10 cosas que debes saber de la reforma de 40 horas · {t['nombre']}</title><style>{CSS}</style></head><body>
+    return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=block"><title>10 cosas que debes saber de la reforma de 40 horas · {t['nombre']}</title><style>{CSS}</style></head><body>
 <section class="page">
   <header class="head">
     <div class="top"><img src="data:image/png;base64,{LOGO_W}" alt="Appunto"><div class="badge"><small>Edición para empresa</small><b>{t['nombre']}</b><span>{t['rango']}</span></div></div>
@@ -247,11 +256,11 @@ def build(clave):
     <p class="sec">Lo que más le pega a una empresa de {t['rango']}</p>
     <div class="grid">{sz}</div>
     {impacto(t['ej'])}
-    {LISTA}
+    {lista(clave)}
   </div>
-  <div class="cta"><div><h4>¿Listo para el 1 de enero de 2027?</h4><p>Implementamos el registro electrónico de jornada en Odoo, a la medida de cómo trabaja tu equipo. La primera llamada es sin costo.</p></div>
+  <div class="cta"><div><h4>¿Listo para la reforma de 40 horas?</h4><p>Implementamos el registro electrónico de jornada en Odoo, a la medida de cómo trabaja tu equipo. La primera llamada es sin costo.</p></div>
   <div class="btns"><a href="{BOOK}">Agenda una llamada</a><a class="alt" href="{WA}">WhatsApp 446 406 6544</a></div></div>
-  <p class="legal">Fuentes: Decreto de reforma al artículo 123 constitucional (DOF, 3 de marzo de 2026) y Decreto de reforma a la Ley Federal del Trabajo en materia de jornada (DOF, 1 de mayo de 2026). Valor de la UMA 2026 publicado por el INEGI. Información general actualizada a noviembre de 2026; no sustituye asesoría legal. Las disposiciones generales de la STPS pueden precisar o cambiar el alcance del registro. Odoo es una marca de Odoo S.A.</p>
+  <p class="legal">Fuentes: Decreto de reforma al artículo 123 constitucional (DOF, 3 de marzo de 2026), Decreto de reforma a la Ley Federal del Trabajo en materia de jornada (DOF, 1 de mayo de 2026) y disposiciones de la STPS sobre el registro electrónico de la jornada laboral (DOF, 16 de diciembre de 2026). Valor de la UMA 2026 publicado por el INEGI. Información general actualizada a diciembre de 2026; no sustituye asesoría legal. Odoo es una marca de Odoo S.A.</p>
   {foot(2)}
 </section>
 </body></html>'''
