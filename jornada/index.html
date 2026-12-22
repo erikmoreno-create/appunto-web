@@ -14,7 +14,7 @@
     <script async src="/meta-pixel.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Registro electrónico de jornada laboral en Odoo | Appunto</title>
-    <meta name="description" content="Desde el 1 de enero de 2027 las empresas deben registrar de forma electrónica la entrada y salida de cada trabajador. En Appunto lo dejamos listo en Odoo, conectado a tu nómina.">
+    <meta name="description" content="El registro electrónico de jornada será obligatorio por etapas: desde el 1 de mayo de 2027 para empresas de 251 personas o más. Lo dejamos listo en Odoo, conectado a tu nómina.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/favicon.svg">
     <link rel="canonical" href="https://appunto.mx/jornada/">
@@ -23,13 +23,13 @@
     <meta property="og:locale" content="es_MX">
     <meta property="og:url" content="https://appunto.mx/jornada/">
     <meta property="og:title" content="Registro electrónico de jornada laboral en Odoo | Appunto">
-    <meta property="og:description" content="El registro de jornada es obligatorio desde el 1 de enero de 2027. Lo dejamos listo en Odoo, con tus horarios, horas extra y nómina.">
+    <meta property="og:description" content="El registro electrónico de jornada será obligatorio por etapas, según el tamaño de tu empresa. Lo dejamos listo en Odoo, con tus horarios, horas extra y nómina.">
     <meta property="og:image" content="https://appunto.mx/images/og-appunto.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Registro electrónico de jornada laboral en Odoo | Appunto">
-    <meta name="twitter:description" content="El registro de jornada es obligatorio desde el 1 de enero de 2027. Lo dejamos listo en Odoo, con tus horarios, horas extra y nómina.">
+    <meta name="twitter:description" content="El registro electrónico de jornada será obligatorio por etapas, según el tamaño de tu empresa. Lo dejamos listo en Odoo, con tus horarios, horas extra y nómina.">
     <meta name="twitter:image" content="https://appunto.mx/images/og-appunto.png">
     <meta name="theme-color" content="#0B2431">
 
@@ -58,7 +58,7 @@
                     {
                         "@type": "Question",
                         "name": "¿La STPS ya publicó las reglas del registro?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "Todavía no. Se espera que publique los lineamientos en diciembre de 2026. La obligación ya está en la ley desde mayo; configuramos Odoo para que puedas adaptarte a lo que definan." }
+                        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Se publicaron en el DOF el 16 de diciembre de 2026 y entran en vigor el 1 de enero de 2027. El registro electrónico será obligatorio por etapas: desde el 1 de mayo de 2027 para empresas de 251 personas o más, desde el 1 de enero de 2029 para las de 51 a 250 y desde el 1 de enero de 2030 para las de 11 a 50." }
                     },
                     {
                         "@type": "Question",
@@ -68,7 +68,7 @@
                     {
                         "@type": "Question",
                         "name": "Mi empresa es pequeña, ¿también me aplica?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "La obligación está en la Ley Federal del Trabajo para los patrones. La STPS podría definir etapas o excepciones en sus lineamientos; mientras tanto, prepararte te evita prisas y multas." }
+                        "acceptedAnswer": { "@type": "Answer", "text": "Depende de cuántas personas trabajan contigo. Si son de 11 a 50, el registro electrónico te toca desde el 1 de enero de 2030. Los centros de trabajo de 1 a 10 personas están exceptuados, aunque pueden adoptarlo de forma voluntaria. La reducción de la jornada y los topes de horas extra sí te aplican." }
                     },
                     {
                         "@type": "Question",
@@ -83,7 +83,7 @@
                     {
                         "@type": "Question",
                         "name": "¿Mis colaboradores pueden ver sus horas?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "La ley no lo exige de forma explícita, pero para que el registro sirva como prueba plena debe estar acordado con tu equipo, y se recomienda darles acceso a sus registros. Podemos configurarlo para que cada persona consulte sus horas y reciba avisos por WhatsApp." }
+                        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Las reglas de la STPS establecen que cada persona puede consultar sus registros y pedir una aclaración o corrección dentro de los 15 días siguientes. Además, para que el registro sirva como prueba plena debe estar acordado con tu equipo. Podemos configurarlo para que cada persona consulte sus horas y reciba avisos por WhatsApp." }
                     },
                     {
                         "@type": "Question",
@@ -249,6 +249,12 @@
         .law-facts b { font-family: var(--display); font-size: 19px; letter-spacing: -.01em; color: var(--ink); }
         .law-facts p { color: var(--muted); font-size: 15.5px; }
         .law-facts small { display: block; margin-top: 6px; font-size: 13px; color: #7A8284; }
+        .etapas { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+        .etapas th { padding: 0 0 6px; text-align: left; font-size: 13px; font-weight: 600; color: #7A8284; }
+        .etapas td { padding: 7px 0; color: var(--muted); }
+        .etapas tbody tr:nth-child(odd) td { background: var(--paper-2); }
+        .etapas th:first-child, .etapas td:first-child { padding-left: 10px; }
+        .etapas td:last-child { font-weight: 600; color: var(--ink); }
         .stairs { position: relative; margin: 0; padding: 26px 26px 20px; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); }
         .stairs-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; color: var(--muted); }
         .stairs-title b { font-family: var(--display); font-size: 16px; color: var(--ink); }
@@ -764,9 +770,9 @@
             </div>
             <div class="wrap hero-in">
                 <div>
-                    <p class="deadline"><b><span class="pulse" aria-hidden="true"></span><span data-dias-corto>—</span></b> El registro de jornada es obligatorio el 1 de enero de 2027</p>
-                    <h1>La reforma a la Ley Federal del Trabajo obliga a tu empresa a <em>registrar la jornada</em> de cada trabajador.</h1>
-                    <p class="hero-multa"><b>Multas de 250 a 5,000 UMA</b> si no llevas el registro electrónico de entradas y salidas, lo alteras o rebasas los límites de la jornada. <small>Art. 994 de la Ley Federal del Trabajo.</small></p>
+                    <p class="deadline"><b><span class="pulse" aria-hidden="true"></span><span data-dias-corto>—</span></b> Registro electrónico: 1 de mayo de 2027, empresas de 251 personas o más</p>
+                    <h1>La reforma a la Ley Federal del Trabajo obliga a las empresas a <em>registrar la jornada</em> de cada trabajador.</h1>
+                    <p class="hero-multa"><b>Multas de 250 a 5,000 UMA</b> si no llevas el registro electrónico cuando ya te corresponde, lo alteras o rebasas los límites de la jornada. <small>Art. 994 de la Ley Federal del Trabajo.</small></p>
                     <p class="hero-sub">En Appunto lo dejamos listo en Odoo y le sumamos IA: si alguien no registra su salida, le llega un WhatsApp para corregirlo, y tú ves las desviaciones antes de que sean un problema.</p>
                     <div class="hero-ctas">
                         <a class="btn btn-light" href="https://appunto-mx.odoo.com/book/EU30" target="_blank" rel="noopener" data-evento="agenda_hero">Agenda una llamada <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -813,9 +819,9 @@
         </section>
 
         <!-- Cuenta regresiva -->
-        <section class="countdown" aria-label="Tiempo restante para el 1 de enero de 2027">
+        <section class="countdown" aria-label="Tiempo restante para el 1 de mayo de 2027">
             <div class="wrap countdown-in">
-                <p class="countdown-label">El registro de jornada es obligatorio en<small>1 de enero de 2027</small></p>
+                <p class="countdown-label">El registro electrónico empieza en<small>1 de mayo de 2027 · empresas de 251 personas o más</small></p>
                 <div class="units" data-cuenta>
                     <div class="unit"><b data-u="d">—</b><span>días</span></div>
                     <div class="unit"><b data-u="h">—</b><span>horas</span></div>
@@ -834,8 +840,19 @@
                     <h2>La jornada baja dos horas cada año. Y hay que probarlo.</h2>
                     <p class="lead">La reforma recorta la semana laboral de forma escalonada hasta llegar a 40 horas. El registro electrónico es como demuestras que cumples cada tope.</p>
                     <ol class="law-facts">
-                        <li><b>Es exigible desde el 1 de enero de 2027</b><p>Ese día la jornada máxima baja a 46 horas a la semana, en camino a 40 horas en 2030.</p></li>
-                        <li><b>Multas de 250 a 5,000 UMA</b><p>Por no llevar el registro, alterarlo o rebasar los límites de la jornada.<small>Art. 994 de la Ley Federal del Trabajo.</small></p></li>
+                        <li><b>La jornada baja a 46 horas el 1 de enero de 2027</b><p>Es el primer recorte, en camino a 40 horas en 2030.</p></li>
+                        <li><b>El registro electrónico llega por etapas</b><div>
+                            <table class="etapas">
+                                <thead><tr><th scope="col">Tu empresa</th><th scope="col">Obligatorio desde</th></tr></thead>
+                                <tbody>
+                                    <tr><td>251 personas o más</td><td>1 de mayo de 2027</td></tr>
+                                    <tr><td>51 a 250</td><td>1 de enero de 2029</td></tr>
+                                    <tr><td>11 a 50</td><td>1 de enero de 2030</td></tr>
+                                    <tr><td>1 a 10</td><td>Exceptuada</td></tr>
+                                </tbody>
+                            </table>
+                            <p><small>También hay actividades y puestos exceptuados. <a href="https://dof.gob.mx/nota_detalle.php?codigo=5807804&amp;fecha=16/12/2026" target="_blank" rel="noopener">Consulta las reglas de la STPS en el DOF</a>.</small></p></div></li>
+                        <li><b>Multas de 250 a 5,000 UMA</b><p>Por no llevar el registro cuando ya te corresponde, alterarlo o rebasar los límites de la jornada.<small>Art. 994 de la Ley Federal del Trabajo.</small></p></li>
                         <li><b>Puede ser tu mejor prueba</b><p>Si el registro está acordado con tu equipo, sirve como prueba plena en una demanda laboral.</p></li>
                     </ol>
                 </div>
@@ -843,7 +860,7 @@
                     <figcaption class="stairs-title"><b>Horas máximas por semana</b><span>Calendario de la reforma</span></figcaption>
                     <div class="stairs-bars" aria-hidden="true">
                         <div class="stair" style="--h:100%;--n:0"><b>48<small>h</small></b><i></i></div>
-                        <div class="stair now" style="--h:84%;--n:1"><span class="stairs-flag">Registro obligatorio</span><b>46<small>h</small></b><i></i></div>
+                        <div class="stair now" style="--h:84%;--n:1"><span class="stairs-flag">Desde el 1 de enero</span><b>46<small>h</small></b><i></i></div>
                         <div class="stair" style="--h:68%;--n:2"><b>44<small>h</small></b><i></i></div>
                         <div class="stair" style="--h:52%;--n:3"><b>42<small>h</small></b><i></i></div>
                         <div class="stair" style="--h:36%;--n:4"><b>40<small>h</small></b><i></i></div>
@@ -1026,7 +1043,7 @@
                         <div class="step-head"><span class="step-num" aria-hidden="true">03</span><span class="hex"><svg aria-hidden="true"><use href="#i-check"/></svg></span></div>
                         <p class="step-when">Paso 3 · Arranque</p>
                         <h3>Capacitación y acompañamiento</h3>
-                        <p>Tu equipo checa desde el día uno y ajustamos cuando la STPS publique sus lineamientos.</p>
+                        <p>Tu equipo checa desde el día uno y revisamos contigo las reglas que publicó la STPS.</p>
                     </li>
                 </ol>
                 </div>
@@ -1078,7 +1095,7 @@
                         </form>
                         <div class="done" data-listo hidden tabindex="-1">
                             <h4><svg aria-hidden="true"><use href="#i-check"/></svg>¡Listo! Aquí está tu infografía.</h4>
-                            <p>La versión para empresa <span data-listo-tam></span>: las 10 cosas que debes saber y una lista para preparar el 1 de enero. Si quieres revisar tu caso, agenda tu llamada.</p>
+                            <p>La versión para empresa <span data-listo-tam></span>: las 10 cosas que debes saber y una lista para prepararte. Si quieres revisar tu caso, agenda tu llamada.</p>
                             <div class="done-ctas">
                                 <a class="btn btn-primary" href="/jornada/infografias/reforma-40-horas-mediana.pdf" download data-listo-pdf data-evento="descarga_infografia"><svg aria-hidden="true"><use href="#i-doc"/></svg>Descargar PDF</a>
                                 <a class="btn btn-outline" href="https://appunto-mx.odoo.com/book/EU30" target="_blank" rel="noopener" data-evento="agenda_infografia">Agenda una llamada</a>
@@ -1101,7 +1118,7 @@
                 <div class="faq reveal">
                     <details>
                         <summary>¿La STPS ya publicó las reglas del registro?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
-                        <p>Todavía no. Se espera que publique los lineamientos en diciembre de 2026. La obligación ya está en la ley desde mayo; configuramos Odoo para que puedas adaptarte a lo que definan.</p>
+                        <p>Sí. Se publicaron en el DOF el 16 de diciembre de 2026 y entran en vigor el 1 de enero de 2027. El registro electrónico será obligatorio por etapas: desde el 1 de mayo de 2027 para empresas de 251 personas o más, desde el 1 de enero de 2029 para las de 51 a 250 y desde el 1 de enero de 2030 para las de 11 a 50.</p>
                     </details>
                     <details>
                         <summary>¿Necesito comprar un reloj checador físico?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
@@ -1109,7 +1126,7 @@
                     </details>
                     <details>
                         <summary>Mi empresa es pequeña, ¿también me aplica?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
-                        <p>La obligación está en la Ley Federal del Trabajo para los patrones. La STPS podría definir etapas o excepciones en sus lineamientos; mientras tanto, prepararte te evita prisas y multas.</p>
+                        <p>Depende de cuántas personas trabajan contigo. Si son de 11 a 50, el registro electrónico te toca desde el 1 de enero de 2030. Los centros de trabajo de 1 a 10 personas están exceptuados, aunque pueden adoptarlo de forma voluntaria. La reducción de la jornada y los topes de horas extra sí te aplican.</p>
                     </details>
                     <details>
                         <summary>Ya uso Odoo, ¿me sirve?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
@@ -1121,7 +1138,7 @@
                     </details>
                     <details>
                         <summary>¿Mis colaboradores pueden ver sus horas?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
-                        <p>La ley no lo exige de forma explícita, pero para que el registro sirva como prueba plena debe estar acordado con tu equipo, y se recomienda darles acceso a sus registros. Podemos configurarlo para que cada persona consulte sus horas y reciba avisos por WhatsApp.</p>
+                        <p>Sí. Las reglas de la STPS establecen que cada persona puede consultar sus registros y pedir una aclaración o corrección dentro de los 15 días siguientes. Además, para que el registro sirva como prueba plena debe estar acordado con tu equipo. Podemos configurarlo para que cada persona consulte sus horas y reciba avisos por WhatsApp.</p>
                     </details>
                     <details>
                         <summary>¿Cuánto tarda la implementación?<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary>
@@ -1135,8 +1152,8 @@
         <section class="section closing">
             <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="wrap">
-                <p class="days reveal"><span>Faltan</span><b data-dias>—</b><span>días</span></p>
-                <h2 class="reveal">No te preocupes por el 1 de enero. Ocúpate hoy.</h2>
+                <p class="days reveal"><span>Faltan</span><b data-dias>—</b><span>días para la primera etapa</span></p>
+                <h2 class="reveal">No esperes a que te toque. Ocúpate hoy.</h2>
                 <p class="reveal">En una llamada revisamos tu operación y te decimos cómo dejar listo tu registro de jornada en Odoo.</p>
                 <div class="hero-ctas reveal">
                     <a class="btn btn-light" href="https://appunto-mx.odoo.com/book/EU30" target="_blank" rel="noopener" data-evento="agenda_cierre">Agenda tu llamada gratis <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -1150,7 +1167,7 @@
         <div class="wrap foot-in">
             <div>
                 <img src="../logos/White%20logo%20-%20no%20background.svg" alt="Appunto" width="128" height="80">
-                <p class="foot-legal">Información basada en la reforma a la Ley Federal del Trabajo publicada en el DOF el 1 de mayo de 2026. Los lineamientos de la STPS sobre el registro electrónico de jornada están pendientes de publicación. Este contenido es informativo y no constituye asesoría legal. Odoo es una marca de Odoo S.A.</p>
+                <p class="foot-legal">Información basada en la reforma a la Ley Federal del Trabajo publicada en el DOF el 1 de mayo de 2026 y en las disposiciones de la STPS sobre el registro electrónico de la jornada laboral, publicadas en el DOF el 16 de diciembre de 2026. Este contenido es informativo y no constituye asesoría legal. Odoo es una marca de Odoo S.A.</p>
             </div>
             <div class="foot-links">
                 <a href="https://appunto-mx.odoo.com/book/EU30" target="_blank" rel="noopener">Agenda una llamada</a>
@@ -1183,8 +1200,8 @@
         'use strict';
         var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // ── Cuenta regresiva al 1 de enero de 2027, hora del centro de México ──
-        var META = new Date('2027-01-01T00:00:00-06:00').getTime();
+        // ── Cuenta regresiva al 1 de mayo de 2027 (primera etapa: 251 personas o más), hora del centro de México ──
+        var META = new Date('2027-05-01T00:00:00-06:00').getTime();
         var u = {};
         document.querySelectorAll('[data-u]').forEach(function (el) { u[el.getAttribute('data-u')] = el; });
         function dos(n) { return n < 10 ? '0' + n : String(n); }
