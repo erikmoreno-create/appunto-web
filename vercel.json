@@ -28,9 +28,43 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "webinar\\.appunto\\.mx" }],
+      "destination": "https://appunto.mx/jornada/",
+      "permanent": false
+    },
+    {
+      "source": "/webinar",
+      "has": [{ "type": "host", "value": "webinar\\.appunto\\.mx" }],
+      "destination": "https://appunto.mx/jornada/",
+      "permanent": false
+    },
+    {
+      "source": "/webinar/",
+      "has": [{ "type": "host", "value": "webinar\\.appunto\\.mx" }],
+      "destination": "https://appunto.mx/jornada/",
+      "permanent": false
+    },
+    {
       "source": "/webinar/index.html",
-      "destination": "/webinar/",
-      "permanent": true
+      "has": [{ "type": "host", "value": "webinar\\.appunto\\.mx" }],
+      "destination": "https://appunto.mx/jornada/",
+      "permanent": false
+    },
+    {
+      "source": "/webinar",
+      "destination": "/jornada/",
+      "permanent": false
+    },
+    {
+      "source": "/webinar/",
+      "destination": "/jornada/",
+      "permanent": false
+    },
+    {
+      "source": "/webinar/index.html",
+      "destination": "/jornada/",
+      "permanent": false
     }
   ],
   "headers": [

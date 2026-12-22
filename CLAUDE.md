@@ -37,7 +37,7 @@ odoo/index.html         Landing de Odoo (+ carpetas con videos/imágenes por mó
 qlik/index.html         Landing de Qlik
 ia/index.html           Implementaciones de IA (línea principal desde nov 2026)
 jornada/index.html      Landing de campaña: registro electrónico de jornada (reforma LFT). Ver abajo
-webinar/index.html      Landing del webinar Reforma Laboral 2027 (10 dic 2026). Ver abajo
+webinar/                Webinar del 10 dic 2026, RETIRADO: redirige a /jornada/. Quedan img/ y el .ics. Ver abajo
 avisodeprivacidad/      Aviso de Privacidad Integral (LFPDPPP)
 api/contact.js          Crea lead en Odoo CRM. Lo usan los formularios de jornada/ y webinar/
 api/chat.js             Proxy a OpenAI gpt-4o-mini para el chatbot
@@ -118,7 +118,9 @@ Landing del registro electrónico de jornada (reforma a la LFT, obligatorio el 1
 - Las FAQ siguen la regla del punto 9: `<details>` visible y `FAQPage` deben decir lo mismo (`verificar-contenido.test.js` ya incluye esta página).
 - Menciona IA como parte de la implementación (recordatorios por WhatsApp y alertas). Desde el Team Back del 19 nov 2026 el hero abre con la obligación legal ("La reforma a la Ley Federal del Trabajo obliga..."), luego las multas y luego la introducción de Odoo con IA; el mensaje prellenado de WhatsApp dice "registro electrónico de asistencia".
 
-### `webinar/` — landing del webinar de la reforma laboral
+### `webinar/` — landing del webinar de la reforma laboral (RETIRADA)
+
+**Retirada en dic 2026** a pedido de Eduardo (Team Back del 21 dic 2026): lo que decía sobre las reglas ya no está vigente. `vercel.json` manda `/webinar`, `/webinar/` y `/webinar/index.html`, y la raíz de `webinar.appunto.mx`, a `/jornada/` con 307 (temporal, para poder reusar las URL en otro webinar). `webinar/index.html` se borró (está en el historial de git, última versión en `2675a64`), junto con la reescritura del subdominio en `middleware.js`. Siguen publicados `webinar/img/` (los usan `herramientas/` y quizá correos ya enviados) y el `.ics`. El aviso de privacidad propio del webinar vivía solo en esa página. La campaña `webinar-reforma-laboral-2027` sigue en `api/contact.js`, sin consumidor. Lo que sigue describe la página como era, por si se rehace.
 
 Webinar "Reforma laboral: de la obligación a la oportunidad" con Lexat y RPG Global, jueves 10 de diciembre de 2026, 1:00 a 2:00 PM hora CDMX (Erik corrigió la fecha del plan original, que decía miércoles 9). Panel: Karina Herrera (Socia de LEXAT | Socia de la Práctica Legal Laboral y Seguridad Social; cargo exacto que pidió ella), Grisel García (RPG Global, RRHH) y Eduardo Ulloa (Appunto, Sistemas / Tecnología); modera **Cinthya Flores** (con "y"). Fuente del copy: el flyer de Cinthya de dic 2026; la página repite sus frases a propósito. Independiente como `jornada/`: CSS propio, sin chatbot, rutas absolutas `/webinar/...`.
 

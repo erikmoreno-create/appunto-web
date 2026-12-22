@@ -10,9 +10,7 @@
  *   Schedule  al hacer clic en un enlace a la agenda (appunto-mx.odoo.com/book).
  *   Contact   al hacer clic en WhatsApp (wa.me) o en un mailto:.
  *   Lead      lo manda jornada/index.html cuando el formulario de la
- *             infografia se registra bien (ver "generate_lead" ahi), y
- *             webinar/index.html al registrarse al webinar.
- *   CompleteRegistration  lo manda webinar/index.html al registrarse.
+ *             infografia se registra bien (ver "generate_lead" ahi).
  */
 (function () {
     var PIXEL_ID = '756476556494919';
